@@ -66,6 +66,7 @@ p{margin:0 0 14px;text-wrap:pretty}
 .intro p{font-family:var(--display);font-variation-settings:'opsz' 72;font-weight:350;font-size:clamp(24px,3vw,36px);line-height:1.25;letter-spacing:-.01em;max-width:28ch;margin:22px auto 0;text-wrap:balance}
 .intro .note{font-family:var(--text);font-size:18px;letter-spacing:0;max-width:none;margin-top:18px}
 
+.grafico{width:min(320px,76vw);aspect-ratio:6/5;margin:clamp(28px,4vw,44px) auto 0;--hairline-plate:var(--cream);--hairline-hi:var(--terra);--hairline-edge:var(--ink);--hairline-mid:var(--slate);--hairline-lo:var(--hair);--hairline-stroke:1}
 .block{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px);padding:clamp(44px,6vw,72px) 0;border-top:1px solid var(--hair)}
 .title{font-family:var(--display);font-variation-settings:'opsz' 96;font-weight:350;text-transform:uppercase;letter-spacing:.015em;font-size:clamp(24px,2.6vw,34px);line-height:1.08;font-variant-numeric:proportional-nums lining-nums}
 .rule{display:block;width:48px;height:1px;background:currentColor;margin:22px 0 0;opacity:.6}
@@ -128,6 +129,7 @@ footer p{margin:0}
     <svg class="star" width="18" height="18" style="color:var(--ink)" aria-hidden="true"><use href="#star"/></svg>
     <p>Todos os meses, cuido da forma como o seu hotel aparece na Booking, no TripAdvisor, no Google e nas avaliações. Meço o resultado e mostro-lhe os números.</p>
     <p class="note">Só existe se o pedir. O diagnóstico vale sozinho: não tem de contratar mais nada.</p>
+    <div class="grafico" id="grafico"></div>
   </section>
 
   <div class="wrap">
@@ -269,5 +271,10 @@ footer p{margin:0}
   </div>
 </footer>
 
+<script type="module">
+import { plot } from './assets/js/hairline-plot.js';
+var el = document.getElementById('grafico');
+if (el) plot(el, { theme:'light', intensity:0.5, label:'Um gráfico de barras ainda vazio. As barras levantam quando o cursor passa por cima.', play: !window.matchMedia('(prefers-reduced-motion: reduce)').matches });
+</script>
 </body>
 </html>
