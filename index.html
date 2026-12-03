@@ -259,7 +259,24 @@ footer p{margin:0}
   .mensal-grid{grid-template-columns:1fr;gap:20px}
 }
 @media (max-width:640px){.list.cols{grid-template-columns:1fr}}
+.pedido{margin-top:24px;scroll-margin-top:24px}
+.pedido .hp{display:none}
+.pedido .row{display:grid;grid-template-columns:9.5em 1fr;align-items:center;gap:16px;border-bottom:1px solid var(--hair);padding:10px 0}
+.pedido .row:first-of-type{border-top:1px solid var(--hair)}
+.pedido label{font-size:16px;color:var(--slate)}
+.pedido label small{font-size:14px}
+.pedido input:not([type=hidden]):not(.hp){font:inherit;font-size:17px;color:var(--ink);background:var(--paper);border:1px solid var(--hair);min-height:46px;padding:0 12px;width:100%;box-sizing:border-box;border-radius:6px;transition:border-color .2s var(--ease)}
+.pedido input:hover{border-color:var(--slate)}
+.pedido input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pedido .btn{width:100%;margin-top:20px;border:0;cursor:pointer;font-family:inherit}
+.pedido .btn:disabled{opacity:.7;cursor:progress}
+.pedido .privacy{font-size:15px;color:var(--slate);margin:12px 0 0}
+.pedido .privacy.erro{color:var(--terra)}
+.pedido .feito{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:18px 0}
+.pedido .feito p{margin:0}
+.pedido .feito p+p{margin-top:6px;color:var(--slate);font-size:16px}
 @media (max-width:600px){
+  .pedido .row{grid-template-columns:1fr;gap:6px;padding:12px 0}
   .band,.close{min-height:0}
   :root{--inset:8px;--radius:14px}
   body{font-size:17px}
@@ -295,7 +312,7 @@ footer p{margin:0}
       <p class="price">Diagnóstico Época&nbsp;Baixa: 149&nbsp;€.</p>
       <p class="terms">Entregue em 48 horas, em português. Só paga depois de o receber.</p>
       <div class="actions">
-        <a class="btn btn-cream" href="mailto:henrique@olhardefora.pt?subject=Pedido%20-%20Diagn%C3%B3stico%20%C3%89poca%20Baixa">Pedir o diagnóstico</a>
+        <a class="btn btn-cream" href="#pedido">Pedir o diagnóstico</a>
         <a class="btn btn-ghost" href="#exemplo">Ver um exemplo</a>
       </div>
       <p class="alt">ou escreva para <a class="tap" href="mailto:henrique@olhardefora.pt">henrique@olhardefora.pt</a></p>
@@ -399,7 +416,19 @@ footer p{margin:0}
           <li>Uma nova medição grátis 30 dias depois.</li>
         </ul>
         <p class="note">Em português, entregue em 48 horas. No máximo 5 por semana. O diagnóstico vale sozinho: não tem de contratar mais nada.</p>
-        <div class="actions start"><a class="btn btn-ink" href="mailto:henrique@olhardefora.pt?subject=Pedido%20-%20Diagn%C3%B3stico%20%C3%89poca%20Baixa">Pedir o diagnóstico</a></div>
+        <div class="pedido" id="pedido">
+          <form action="https://api.web3forms.com/submit" method="POST" data-pedido>
+            <input type="hidden" name="access_key" value="38bc2e08-59b2-4092-9aeb-eadf93d5ea14">
+            <input type="hidden" name="subject" value="Pedido: Diagnóstico Época Baixa">
+            <input type="hidden" name="from_name" value="Site Olhar de Fora">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="row"><label for="p-hotel">Nome do hotel</label><input id="p-hotel" name="hotel" required autocomplete="organization"></div>
+            <div class="row"><label for="p-email">O seu email</label><input id="p-email" name="email" type="email" required autocomplete="email" spellcheck="false"></div>
+            <div class="row"><label for="p-link">Página na Booking <small>opcional</small></label><input id="p-link" name="booking" inputmode="url" autocomplete="url" spellcheck="false"></div>
+            <button class="btn btn-ink" type="submit">Pedir o diagnóstico</button>
+            <p class="privacy" data-estado aria-live="polite">Recebo o pedido no meu email e respondo-lhe. Uso estes dados só para isso.</p>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -459,7 +488,7 @@ footer p{margin:0}
     <div class="band-body">
       <svg class="star" width="20" height="20" aria-hidden="true"><use href="#star"/></svg>
       <h2 id="contacto">Diagnóstico Época&nbsp;Baixa: 149&nbsp;€. Só paga depois de o receber.</h2>
-      <div class="actions"><a class="btn btn-cream" href="mailto:henrique@olhardefora.pt?subject=Pedido%20-%20Diagn%C3%B3stico%20%C3%89poca%20Baixa">Pedir o diagnóstico</a></div>
+      <div class="actions"><a class="btn btn-cream" href="#pedido">Pedir o diagnóstico</a></div>
       <p class="contact"><a href="mailto:henrique@olhardefora.pt">henrique@olhardefora.pt</a> · <a href="tel:+351915611024">915 611 024</a></p>
     </div>
   </section>
@@ -509,6 +538,28 @@ footer p{margin:0}
     pages.forEach(function(p){p.style.removeProperty('--lift');});
   });
 })();
+</script>
+<script>
+document.querySelectorAll('form[data-pedido]').forEach(function(f){
+  var estado=f.querySelector('[data-estado]'), botao=f.querySelector('button[type=submit]'), texto=estado.textContent;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    botao.disabled=true; botao.textContent='A enviar…'; estado.classList.remove('erro'); estado.textContent=texto;
+    fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+      .then(function(r){return r.json().then(function(d){if(!r.ok||!d.success)throw new Error(d.message);});})
+      .then(function(){
+        var hotel=f.querySelector('[name=hotel]').value.trim();
+        var ok=document.createElement('div'); ok.className='feito'; ok.setAttribute('role','status'); ok.tabIndex=-1;
+        var p1=document.createElement('p'); p1.textContent='Obrigado. Recebi o pedido'+(hotel?' do '+hotel:'')+'.';
+        var p2=document.createElement('p'); p2.textContent='Respondo-lhe por email, para o endereço que indicou.';
+        ok.append(p1,p2); f.replaceWith(ok); ok.focus();
+      })
+      .catch(function(){
+        botao.disabled=false; botao.textContent='Pedir o diagnóstico'; estado.classList.add('erro');
+        estado.innerHTML='O pedido não foi enviado. Tente outra vez, ou escreva para <a href="mailto:henrique@olhardefora.pt">henrique@olhardefora.pt</a>.';
+      });
+  });
+});
 </script>
 <script type="module">
 import { loupe } from './assets/js/hairline-loupe.js';
