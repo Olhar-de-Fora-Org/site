@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efeito de água</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #0b1a2e; font-family: Georgia, "Times New Roman", serif; color: #f6f4e6; }
+  .stage { position: relative; height: 100vh; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .copy { position: relative; z-index: 1; height: 100%; display: grid; place-content: center; text-align: center; pointer-events: none; padding: 24px; }
+  .copy h1 { font-weight: 400; font-size: clamp(2.2rem, 6vw, 4.5rem); line-height: 1.05; margin: 0 0 .5em; text-wrap: balance; }
+  .copy p { margin: 0; opacity: .75; font-size: 1.05rem; }
+  .panel { position: fixed; right: 16px; bottom: 16px; z-index: 2; width: 250px; padding: 14px 16px; border-radius: 10px;
+    background: rgba(8, 18, 32, .72); backdrop-filter: blur(8px); font: 13px/1.4 system-ui, sans-serif; }
+  .panel h2 { font-size: 13px; margin: 0 0 10px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+  .panel button.hide { background: none; border: 0; color: inherit; cursor: pointer; font-size: 16px; padding: 0 2px; }
+  .panel label { display: block; margin: 8px 0 2px; }
+  .panel input[type=range] { width: 100%; }
+  .panel .file { margin-top: 12px; display: inline-block; padding: 6px 10px; border: 1px solid rgba(255,255,255,.3); border-radius: 6px; cursor: pointer; }
+  .panel .file input { display: none; }
+  .panel.closed > :not(h2) { display: none; }
+  .fallback { position: absolute; inset: 0; display: none; place-content: center; text-align: center; padding: 24px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="gl"></canvas>
+  <div class="copy">
+    <h1>Passa o rato<br>sobre a água.</h1>
+    <p>O fundo ondula sozinho e reage ao movimento.</p>
+  </div>
+  <div class="fallback" id="fallback">Este navegador não consegue mostrar o efeito (WebGL desligado).</div>
+</div>
+
+<div class="panel" id="panel">
+  <h2>Ajustes <button class="hide" id="toggle" aria-label="Esconder ajustes">–</button></h2>
+  <label>Ondulação de fundo <input type="range" id="ambient" min="0" max="2" step="0.01" value="1"></label>
+  <label>Força das ondas do rato <input type="range" id="strength" min="0" max="2" step="0.01" value="1"></label>
+  <label>Alcance das ondas <input type="range" id="reach" min="0.3" max="2" step="0.01" value="1"></label>
+  <label>Duração das ondas <input type="range" id="life" min="0.6" max="4" step="0.05" value="2.2"></label>
+  <label class="file">Usar outra imagem… <input type="file" id="file" accept="image/*"></label>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('gl');
+  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+  if (!gl) { document.getElementById('fallback').style.display = 'grid'; return; }
+
+  const MAX_RIPPLES = 24;
+
+  const vert = `
+    attribute vec2 aPos;
+    varying vec2 vUv;
+    void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+
+  // Each ripple: xy = position (0..1, y up), z = start time (s), w = strength (0..1)
+  const frag = `
+    precision highp float;
+    varying vec2 vUv;
+    uniform sampler2D uImage;
+    uniform vec2 uView;        // canvas size in px
+    uniform vec2 uImg;         // image size in px
+    uniform float uTime;
+    uniform float uAmbient;
+    uniform float uStrength;
+    uniform float uReach;
+    uniform float uLife;
+    uniform vec4 uRipples[${MAX_RIPPLES}];
+
+    // "cover" fit, like CSS background-size: cover
+    vec2 coverUv(vec2 uv) {
+      float rv = uView.x / uView.y, ri = uImg.x / uImg.y;
+      vec2 s = rv > ri ? vec2(1.0, ri / rv) : vec2(rv / ri, 1.0);
+      return (uv - 0.5) * s + 0.5;
+    }
+
+    void main() {
+      float aspect = uView.x / uView.y;
+      vec2 p = vec2(vUv.x * aspect, vUv.y);   // square-pixel space
+      vec2 offset = vec2(0.0);
+      float light = 0.0;
+
+      // Ambient water: slow interfering waves travelling in different directions
+      float t = uTime;
+      vec2 a = vec2(
+        sin(p.y * 7.0 + t * 0.55) + sin((p.x + p.y) * 4.3 - t * 0.4) * 0.7 + sin(p.x * 11.0 - t * 0.9) * 0.25,
+        cos(p.x * 6.2 - t * 0.5) + cos((p.x - p.y) * 5.1 + t * 0.35) * 0.7 + cos(p.y * 12.0 + t * 0.8) * 0.25
+      );
+      offset += a * 0.0025 * uAmbient;
+      light += (a.x + a.y) * 0.012 * uAmbient;
+
+      // Pointer ripples: expanding rings that fade with age and distance
+      for (int i = 0; i < ${MAX_RIPPLES}; i++) {
+        vec4 r = uRipples[i];
+        if (r.w <= 0.0) continue;
+        float age = t - r.z;
+        if (age < 0.0 || age > uLife) continue;
+        vec2 c = vec2(r.x * aspect, r.y);
+        vec2 d = p - c;
+        float dist = length(d);
+        float radius = age * 0.32 * uReach;
+        float band = dist - radius;
+        float fade = (1.0 - age / uLife);
+        fade *= fade;
+        float ring = sin(band * 60.0) * exp(-abs(band) * 22.0 / uReach);
+        float w = ring * fade * r.w * uStrength;
+        vec2 dir = dist > 0.0001 ? d / dist : vec2(0.0);
+        offset += dir * w * 0.012;
+        light += w * 0.08;
+      }
+
+      vec2 uv = coverUv(vUv + vec2(offset.x / aspect, offset.y));
+      vec3 col = texture2D(uImage, clamp(uv, 0.001, 0.999)).rgb;
+      col += light;                                   // soft highlights on crests
+      gl_FragColor = vec4(col, 1.0);
+    }`;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vert));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, frag));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, 'aPos');
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+  const U = n => gl.getUniformLocation(prog, n);
+  const u = {
+    view: U('uView'), img: U('uImg'), time: U('uTime'), ambient: U('uAmbient'),
+    strength: U('uStrength'), reach: U('uReach'), life: U('uLife'), ripples: U('uRipples')
+  };
+
+  // Texture
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  let imgSize = [1, 1];
+  function setImage(src) {
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
+    imgSize = [src.width, src.height];
+  }
+
+  // Default image: deep teal-to-navy water drawn on a 2D canvas (no external files)
+  function defaultImage() {
+    const c = document.createElement('canvas');
+    c.width = 1600; c.height = 1000;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, c.height);
+    g.addColorStop(0, '#0f6f78'); g.addColorStop(0.45, '#123f5c'); g.addColorStop(1, '#1b2550');
+    x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    x.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 70; i++) {
+      const cx = rnd() * c.width, cy = rnd() * c.height * 0.8, r = 80 + rnd() * 380;
+      const rg = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+      rg.addColorStop(0, `rgba(${40 + rnd()*40|0}, ${150 + rnd()*60|0}, ${170 + rnd()*40|0}, ${0.05 + rnd()*0.07})`);
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = rg; x.beginPath(); x.ellipse(cx, cy, r * 1.8, r * 0.6, rnd() * 0.6 - 0.3, 0, Math.PI * 2); x.fill();
+    }
+    x.globalCompositeOperation = 'source-over';
+    x.strokeStyle = 'rgba(180, 235, 240, 0.05)';
+    for (let i = 0; i < 160; i++) {          // faint streaks, so distortion is visible
+      const y = rnd() * c.height, len = 120 + rnd() * 420, sx = rnd() * c.width;
+      x.lineWidth = 1 + rnd() * 3;
+      x.beginPath(); x.moveTo(sx, y);
+      x.bezierCurveTo(sx + len * .3, y - 20, sx + len * .7, y + 20, sx + len, y + rnd() * 10 - 5);
+      x.stroke();
+    }
+    return c;
+  }
+  setImage(defaultImage());
+
+  document.getElementById('file').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const img = new Image();
+    img.onload = () => { setImage(img); URL.revokeObjectURL(img.src); };
+    img.src = URL.createObjectURL(f);
+  });
+
+  // Controls
+  const ctl = id => document.getElementById(id);
+  const panel = ctl('panel');
+  ctl('toggle').addEventListener('click', () => {
+    panel.classList.toggle('closed');
+    ctl('toggle').textContent = panel.classList.contains('closed') ? '+' : '–';
+  });
+
+  // Ripples (ring buffer)
+  const ripples = new Float32Array(MAX_RIPPLES * 4);
+  let next = 0, last = null;
+  const start = performance.now();
+  const now = () => (performance.now() - start) / 1000;
+  function addRipple(x, y, strength) {
+    ripples.set([x, y, now(), strength], next * 4);
+    next = (next + 1) % MAX_RIPPLES;
+  }
+  function pointer(e, strength) {
+    const r = canvas.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = 1 - (e.clientY - r.top) / r.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+    const t = now();
+    if (strength === undefined) {           // movement: space ripples out along the path
+      if (last && Math.hypot(x - last.x, y - last.y) < 0.035 && t - last.t < 0.25) return;
+      const speed = last ? Math.min(Math.hypot(x - last.x, y - last.y) / Math.max(t - last.t, 0.016), 3) : 1;
+      strength = 0.35 + 0.25 * speed;
+    }
+    last = { x, y, t };
+    addRipple(x, y, Math.min(strength, 1));
+  }
+  window.addEventListener('pointermove', e => pointer(e));
+  window.addEventListener('pointerdown', e => pointer(e, 1));
+
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = canvas.clientWidth * dpr | 0, h = canvas.clientHeight * dpr | 0;
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, w, h);
+  }
+
+  function frame() {
+    resize();
+    gl.uniform2f(u.view, canvas.width, canvas.height);
+    gl.uniform2f(u.img, imgSize[0], imgSize[1]);
+    gl.uniform1f(u.time, now());
+    gl.uniform1f(u.ambient, reduceMotion ? 0 : +ctl('ambient').value);
+    gl.uniform1f(u.strength, +ctl('strength').value);
+    gl.uniform1f(u.reach, +ctl('reach').value);
+    gl.uniform1f(u.life, +ctl('life').value);
+    gl.uniform4fv(u.ripples, ripples);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
