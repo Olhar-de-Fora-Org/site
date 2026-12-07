@@ -1,91 +1,45 @@
 /* Page behaviour shared by index.html and mensal.html. Every part checks that its markup exists. */
 const root = document.documentElement;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const canPin = !reduce && window.matchMedia('(min-width: 768px)').matches;
-root.classList.add('js', canPin ? 'js-pin' : 'no-pin');
+root.classList.add('js');
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-/* Scroll work runs once per frame. */
-const onScroll = [];
-let ticking = false;
-function tick() { ticking = false; onScroll.forEach((f) => f()); }
-window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
-window.addEventListener('resize', () => requestAnimationFrame(tick));
-const progress = (el) => { const r = el.getBoundingClientRect(); const span = r.height - innerHeight; return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : (r.top < innerHeight / 2 ? 1 : 0); };
+/* Buttons: the label rolls up on hover, so it needs its own text as a second line. */
+$$('.btn .lbl').forEach((l) => {
+  const t = l.textContent.trim();
+  l.dataset.t = t;
+  l.innerHTML = '';
+  const s = document.createElement('span');
+  s.textContent = t;
+  l.append(s);
+});
 
-/* Header hides while reading down, comes back on the way up. */
+/* Small screens: the menu opens under the header. */
 (() => {
-  const head = $('.site-head');
-  if (!head) return;
-  let lastY = scrollY;
-  onScroll.push(() => {
-    const y = scrollY;
-    if (Math.abs(y - lastY) < 6) return;
-    head.classList.toggle('hide', y > lastY && y > 300 && !head.contains(document.activeElement));
-    lastY = y;
-  });
+  const head = $('.site-head'), btn = $('.menu-btn');
+  if (!head || !btn) return;
+  const set = (open) => { head.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+  btn.addEventListener('click', () => set(!head.classList.contains('open')));
+  $$('.site-nav a', head).forEach((a) => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
 })();
+
+/* Headline arrives word by word. Screen readers get the sentence in one piece. */
+$$('.words').forEach((el) => {
+  const text = el.textContent.trim();
+  el.setAttribute('aria-label', text);
+  el.innerHTML = text.split(' ').map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ');
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
+});
 
 /* Reveal on entry. */
 (() => {
   const els = $$('.rv');
   if (!els.length || reduce || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((e) => io.observe(e));
 })();
-
-/* Statement: the sentence lights up word by word while the section is pinned. */
-(() => {
-  const sec = $('.statement');
-  if (!sec) return;
-  const p = $('p', sec);
-  const words = p.textContent.trim().split(/\s+/);
-  p.setAttribute('aria-label', p.textContent.trim());
-  p.innerHTML = words.map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
-  const spans = $$('.w', p);
-  if (!canPin) { spans.forEach((s) => s.classList.add('on')); return; }
-  onScroll.push(() => {
-    const n = Math.round(Math.min(1, progress(sec) * 1.25) * spans.length);
-    spans.forEach((s, i) => s.classList.toggle('on', i < n));
-  });
-})();
-
-/* Pinned list: one item opens at a time as you scroll through the section. */
-$$('.pinlist').forEach((sec) => {
-  const items = $$('.acc li', sec);
-  sec.style.setProperty('--n', items.length);
-  if (!canPin) return;
-  let cur = -1;
-  onScroll.push(() => {
-    const i = Math.min(items.length - 1, Math.floor(progress(sec) * items.length * 0.999));
-    if (i === cur) return;
-    cur = i;
-    items.forEach((li, j) => li.classList.toggle('on', j === i));
-  });
-});
-
-/* Tabs that switch the figure card and its chart. */
-$$('[data-tabs]').forEach((box) => {
-  const tabs = $$('[role=tab]', box);
-  function show(tab, focus) {
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', on);
-      t.tabIndex = on ? 0 : -1;
-      $$(`[data-for="${t.id}"]`).forEach((p) => { p.hidden = !on; });
-    });
-    if (focus) tab.focus();
-    $$('.chart:not([hidden])', box).forEach(go);
-  }
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => show(t));
-    t.addEventListener('keydown', (e) => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
-    });
-  });
-});
 
 /* Charts and meters fill when they come into view. */
 function go(el) {
@@ -99,69 +53,57 @@ function go(el) {
   els.forEach((e) => io.observe(e));
 })();
 
-/* Stepper card: three sample pages, one caption at a time. */
-$$('.steps-card').forEach((card) => {
-  const shots = $$('.shot', card), says = $$('.says p', card), btns = $$('.nav button', card);
-  let i = 0, timer = 0;
-  function show(k) {
-    i = (k + shots.length) % shots.length;
-    shots.forEach((s, j) => s.classList.toggle('on', j === i));
-    says.forEach((p, j) => { p.hidden = j !== i; });
-    btns.forEach((b, j) => b.setAttribute('aria-current', j === i));
+/* Numbered lists: one item open at a time. An item can also choose the figure shown beside the list. */
+function accordion(list, onOpen) {
+  const items = $$(':scope > li', list);
+  function open(li) {
+    items.forEach((it) => {
+      const on = it === li;
+      it.classList.toggle('on', on);
+      $('button', it).setAttribute('aria-expanded', on);
+    });
+    if (onOpen) onOpen(li);
   }
-  btns.forEach((b, j) => b.addEventListener('click', () => { show(j); stop(); }));
-  shots.forEach((s, j) => s.addEventListener('pointerenter', () => { show(j); stop(); }));
-  function stop() { clearInterval(timer); timer = 0; }
-  show(0);
-  if (!reduce) {
-    timer = setInterval(() => show(i + 1), 4200);
-    card.addEventListener('focusin', stop);
-  }
-});
-
-/* Carousel: arrows, swipe and keys. Never moves on its own. */
-$$('.carousel').forEach((car) => {
-  const track = $('.track', car), slides = $$('.slide', car);
-  let i = 0;
-  function show(k) {
-    i = Math.max(0, Math.min(slides.length - 1, k));
-    const s = slides[i];
-    const x = s.offsetLeft + s.offsetWidth / 2 - car.clientWidth / 2;
-    track.style.transform = `translateX(${-x}px)`;
-    slides.forEach((el, j) => { el.classList.toggle('on', j === i); el.setAttribute('aria-hidden', j !== i); });
-    $('.prev', car).disabled = i === 0;
-    $('.next', car).disabled = i === slides.length - 1;
-  }
-  $('.prev', car).addEventListener('click', () => show(i - 1));
-  $('.next', car).addEventListener('click', () => show(i + 1));
-  car.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
-  let sx = null;
-  car.addEventListener('pointerdown', (e) => { sx = e.clientX; });
-  car.addEventListener('pointerup', (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 40) show(i + (e.clientX < sx ? 1 : -1)); sx = null; });
-  window.addEventListener('resize', () => show(i));
-  show(0);
-});
-
-/* Sample pages answer the pointer: the page under it lifts. */
-(() => {
-  const pile = $('.pile');
-  if (!pile || !window.matchMedia('(hover:hover)').matches || reduce) return;
-  const pages = $$('.pg', pile);           // left to right
-  const edges = [.24, .36, .5];
-  pile.addEventListener('pointermove', (e) => {
-    const r = pile.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
-    let i = 0; while (i < edges.length && x > edges[i]) i++;
-    pages.forEach((p, j) => { const d = Math.abs(i - j); p.style.setProperty('--lift', d === 0 ? 1 : d === 1 ? .35 : 0); p.classList.toggle('up', d === 0); });
+  items.forEach((li) => $('button', li).addEventListener('click', () => open(li)));
+}
+$$('[data-figs]').forEach((box) => {
+  const figs = $$('[data-fig]', box);
+  accordion($('.nlist', box), (li) => {
+    figs.forEach((f) => {
+      const on = f.dataset.fig === li.dataset.show;
+      if (on && f.hidden) { f.classList.remove('go'); f.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => go(f))); }
+      else if (!on) f.hidden = true;
+    });
   });
-  pile.addEventListener('pointerleave', () => pages.forEach((p) => { p.style.removeProperty('--lift'); p.classList.remove('up'); }));
-})();
+});
+$$('[data-stack]').forEach((list) => accordion(list));
+
+/* Rules: one statement at a time. Arrows, swipe and keys. Never moves on its own. */
+$$('.slider').forEach((box) => {
+  const slides = $$('.slide', box), count = $('.count', box);
+  let i = 0;
+  const two = (n) => String(n).padStart(2, '0');
+  function show(k) {
+    i = (k + slides.length) % slides.length;
+    slides.forEach((s, j) => { s.classList.toggle('on', j === i); s.setAttribute('aria-hidden', j !== i); });
+    if (count) count.textContent = `${two(i + 1)} / ${two(slides.length)}`;
+  }
+  $('.prev', box).addEventListener('click', () => show(i - 1));
+  $('.next', box).addEventListener('click', () => show(i + 1));
+  box.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+  let sx = null;
+  box.addEventListener('pointerdown', (e) => { sx = e.clientX; });
+  box.addEventListener('pointerup', (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 40) show(i + (e.clientX < sx ? 1 : -1)); sx = null; });
+  show(0);
+});
 
 /* Order form: sends through Web3Forms and replaces itself with a thank-you note. */
 $$('form[data-pedido]').forEach((f) => {
   const estado = $('[data-estado]', f), botao = $('button[type=submit]', f), texto = estado.textContent;
+  const rotulo = (t) => { const l = $('.lbl', botao); l.dataset.t = t; $('span', l).textContent = t; };
   f.addEventListener('submit', (e) => {
     e.preventDefault();
-    botao.disabled = true; botao.textContent = 'A enviar…'; estado.classList.remove('erro'); estado.textContent = texto;
+    botao.disabled = true; rotulo('A enviar…'); estado.classList.remove('erro'); estado.textContent = texto;
     fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) })
       .then((r) => r.json().then((d) => { if (!r.ok || !d.success) throw new Error(d.message); }))
       .then(() => {
@@ -172,10 +114,8 @@ $$('form[data-pedido]').forEach((f) => {
         ok.append(p1, p2); f.replaceWith(ok); ok.focus();
       })
       .catch(() => {
-        botao.disabled = false; botao.textContent = 'Pedir o diagnóstico'; estado.classList.add('erro');
+        botao.disabled = false; rotulo('Pedir o diagnóstico'); estado.classList.add('erro');
         estado.innerHTML = 'O pedido não foi enviado. Tente outra vez, ou escreva para <a href="mailto:henrique@olhardefora.pt">henrique@olhardefora.pt</a>.';
       });
   });
 });
-
-tick();

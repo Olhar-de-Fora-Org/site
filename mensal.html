@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://olhardefora.pt/mensal.html">
 <meta property="og:image" content="https://olhardefora.pt/assets/partilha.png">
-<meta name="theme-color" content="#FAFBE9">
+<meta name="theme-color" content="#f9f9f9">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -25,7 +25,6 @@
    "description": "Consultoria independente para hotéis em Portugal. Mede se a inteligência artificial recomenda o hotel e diz o que mudar.",
    "email": "henrique@olhardefora.pt",
    "telephone": "+351915611024",
-   "vatID": "PT222788992",
    "areaServed": {
     "@type": "Country",
     "name": "Portugal"
@@ -68,186 +67,176 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/estilo.css">
 </head>
 <body>
 <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
 
 <header class="site-head">
-  <a class="logo" href="./" aria-label="Olhar de Fora, voltar à página principal"><img src="assets/olhar-de-fora-logo.svg" alt="Olhar de Fora" width="186" height="35"></a>
-  <nav class="site-nav" aria-label="Principal">
+  <a class="logo" href="./" aria-label="Olhar de Fora, voltar à página principal"><img src="assets/olhar-de-fora-simbolo.svg" alt="" width="64" height="64"></a>
+  <nav class="site-nav" id="menu" aria-label="Principal">
     <a href="./#medida">Medição</a>
     <a href="./#recebe">O que recebe</a>
     <a href="mensal.html" aria-current="page">Mensal</a>
     <a href="./#perguntas">Perguntas</a>
   </nav>
   <div class="head-cta">
-    <a class="btn btn-plum btn-sm" href="./#mensal">← Voltar</a>
-    <a class="btn btn-olive btn-sm" href="./#pedido">Pedir diagnóstico</a>
+    <a class="btn" href="./#pedido"><span class="lbl">Pedir diagnóstico</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
   </div>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
 </header>
 
 <main id="conteudo">
-  <section class="hero m-hero" aria-labelledby="titulo">
-    <div class="hero-copy">
-      <span class="eyebrow plum-c">Opcional · depois do diagnóstico</span>
-      <h1 class="display lines" id="titulo" style="margin-top:18px"><span>Acompanhamento mensal, em&nbsp;detalhe</span></h1>
-      <p class="lede">Um serviço opcional, depois do diagnóstico. Aqui está tudo o que faço, todos os meses, e as regras do serviço. Para ler com calma, antes de decidir.</p>
-      <div class="actions">
-        <a class="btn btn-navy" href="#inclui">O que está incluído</a>
-        <a class="btn btn-line" href="./#pedido">Pedir o diagnóstico</a>
-      </div>
-    </div>
-    <div class="hero-art">
-      <div class="water" data-agua="teal" id="agua-topo-m">
-        <div class="plot-card">
-          <div class="tagrow"><span>Medição</span><span>Todos os meses</span></div>
-          <div class="grafico" id="grafico"></div>
+  <section class="hero" aria-labelledby="titulo">
+    <p class="giant" aria-hidden="true" style="font-size:11.2vw">Todos os meses</p>
+    <div class="panel m-panel on-blue">
+      <p class="tag rv"><i>[</i> Opcional · depois do diagnóstico <i>]</i></p>
+      <h1 class="words" id="titulo">Acompanhamento mensal, em&nbsp;detalhe</h1>
+      <figure class="m-photo rv d1"><img src="assets/fotos/henrique-secretaria.webp" alt="Henrique Reis à secretária, com o portátil." width="800" height="1192" fetchpriority="high"></figure>
+      <div class="rv d2">
+        <p>Aqui está tudo o que faço, todos os meses, e as regras do serviço. Para ler com calma, antes de decidir.</p>
+        <div class="actions">
+          <a class="btn btn-white" href="#inclui"><span class="lbl">O que está incluído</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+          <a class="link" href="./#pedido">Pedir o diagnóstico</a>
         </div>
       </div>
     </div>
   </section>
 
   <section class="statement" aria-label="Em resumo">
-    <div class="pin"><p>Todos os meses, cuido da forma como o seu hotel aparece na Booking, no TripAdvisor, no Google e nas avaliações.</p></div>
+    <p class="rv">Todos os meses, cuido da forma como o seu hotel aparece na Booking, no TripAdvisor, no Google e nas avaliações.</p>
+    <p class="rv d1">Meço o resultado e mostro-lhe os números. O diagnóstico vale sozinho: não tem de contratar mais nada.</p>
   </section>
 
-  <section class="band beige" aria-label="Medição">
-    <h2 class="h2">Meço o resultado e mostro-lhe os números.</h2>
-    <p class="muted">O diagnóstico vale sozinho: não tem de contratar mais nada.</p>
-  </section>
-
-  <div class="section side">
+  <div class="section">
     <div class="blocks">
-      <section class="block" id="inclui" aria-labelledby="inclui-t">
-        <div><span class="k">01</span><h2 id="inclui-t">O que está incluído</h2></div>
-        <div class="checks">
-          <p class="grp">Todos os meses</p>
-          <ul>
-            <li><span><b>Booking.</b> Textos, dados, fotos e perguntas frequentes atualizados. No primeiro mês, uma revisão completa. Depois, ajustes todos os meses. As fotos são enviadas pelo hotel.</span></li>
-            <li><span><b>TripAdvisor.</b> Textos e dados atualizados, como na Booking.</span></li>
-            <li><span><b>Ficha do Google.</b> Dados, horários, fotos, perguntas e respostas, e 2 publicações por mês.</span></li>
-            <li><span><b>Avaliações.</b> Até 30 respostas por mês, na Booking, no Google e no TripAdvisor, em português ou inglês.</span></li>
-            <li><span><b>Guias de viagem.</b> 2 pedidos por mês para incluir o hotel em guias, blogues e listas de viagem da região.</span></li>
-            <li><span><b>Site do hotel.</b> Faço eu as mudanças de texto. Se o hotel tiver agência e preferir, envio-lhe as correções por escrito.</span></li>
-            <li><span><b>Medição.</b> As mesmas perguntas do diagnóstico, no ChatGPT, Perplexity e Gemini, uma vez por mês.</span></li>
-            <li><span><b>Reunião.</b> 30 minutos por vídeo, com um relatório de uma página e um resumo por email no mesmo dia.</span></li>
+      <section class="block rv" id="inclui" aria-labelledby="inclui-t">
+        <div class="block-head"><span class="num">01</span><h2 id="inclui-t">O que está incluído</h2></div>
+        <div>
+          <h3>Todos os meses</h3>
+          <ul class="ticks">
+            <li><b>Booking.</b> Textos, dados, fotos e perguntas frequentes atualizados. No primeiro mês, uma revisão completa. Depois, ajustes todos os meses. As fotos são enviadas pelo hotel.</li>
+            <li><b>TripAdvisor.</b> Textos e dados atualizados, como na Booking.</li>
+            <li><b>Ficha do Google.</b> Dados, horários, fotos, perguntas e respostas, e 2 publicações por mês.</li>
+            <li><b>Avaliações.</b> Até 30 respostas por mês, na Booking, no Google e no TripAdvisor, em português ou inglês.</li>
+            <li><b>Guias de viagem.</b> 2 pedidos por mês para incluir o hotel em guias, blogues e listas de viagem da região.</li>
+            <li><b>Site do hotel.</b> Faço eu as mudanças de texto. Se o hotel tiver agência e preferir, envio-lhe as correções por escrito.</li>
+            <li><b>Medição.</b> As mesmas perguntas do diagnóstico, no ChatGPT, Perplexity e Gemini, uma vez por mês.</li>
+            <li><b>Reunião.</b> 30 minutos por vídeo, com um relatório de uma página e um resumo por email no mesmo dia.</li>
           </ul>
         </div>
       </section>
 
-      <section class="block" aria-labelledby="mes">
-        <div><span class="k">02</span><h2 id="mes">Como corre o mês</h2></div>
+      <section class="block rv" aria-labelledby="mes">
+        <div class="block-head"><span class="num">02</span><h2 id="mes">Como corre o mês</h2></div>
         <div>
-          <h3 class="group">No primeiro mês</h3>
-          <ol class="steps">
-            <li><span><b>Semana 1 · Arranque.</b> O hotel cria-me os utilizadores na Booking, no Google, no TripAdvisor e no site. Combinamos o tom das respostas às avaliações.</span></li>
-            <li><span><b>Semanas 1 a 4 · Revisão completa.</b> Reviso a Booking e o TripAdvisor de ponta a ponta: textos, dados, fotos e perguntas frequentes.<span class="get">Recebe: os textos novos para aprovar. Só publico depois do seu sim.</span></span></li>
+          <h3>No primeiro mês</h3>
+          <ol class="ticks">
+            <li><b>Semana 1 · Arranque.</b> O hotel cria-me os utilizadores na Booking, no Google, no TripAdvisor e no site. Combinamos o tom das respostas às avaliações.</li>
+            <li><b>Semanas 1 a 4 · Revisão completa.</b> Reviso a Booking e o TripAdvisor de ponta a ponta: textos, dados, fotos e perguntas frequentes.<span class="get">Recebe: os textos novos para aprovar. Só publico depois do seu sim.</span></li>
           </ol>
-          <h3 class="group">A partir do segundo mês</h3>
-          <ol class="steps">
-            <li><span><b>Semana 1 · Medição.</b> Faço as mesmas perguntas do diagnóstico no ChatGPT, Perplexity e Gemini, e conto as vezes que o hotel aparece.<span class="get">Recebe: um relatório de uma página com os números.</span></span></li>
-            <li><span><b>Semana 1 · Reunião de 30 minutos, por vídeo.</b> Vemos os números e o que fiz no mês anterior. Escolhemos juntos as 3 tarefas para as semanas seguintes.<span class="get">Recebe: um resumo por email, no mesmo dia.</span></span></li>
-            <li><span><b>Semanas 2 a 4 · Trabalho.</b> Faço as 3 tarefas, respondo às avaliações (até 30) e envio 2 pedidos a guias de viagem.<span class="get">Recebe: as respostas a avaliações negativas para aprovar antes de as publicar.</span></span></li>
+          <h3>A partir do segundo mês</h3>
+          <ol class="ticks">
+            <li><b>Semana 1 · Medição.</b> Faço as mesmas perguntas do diagnóstico no ChatGPT, Perplexity e Gemini, e conto as vezes que o hotel aparece.<span class="get">Recebe: um relatório de uma página com os números.</span></li>
+            <li><b>Semana 1 · Reunião de 30 minutos, por vídeo.</b> Vemos os números e o que fiz no mês anterior. Escolhemos juntos as 3 tarefas para as semanas seguintes.<span class="get">Recebe: um resumo por email, no mesmo dia.</span></li>
+            <li><b>Semanas 2 a 4 · Trabalho.</b> Faço as 3 tarefas, respondo às avaliações (até 30) e envio 2 pedidos a guias de viagem.<span class="get">Recebe: as respostas a avaliações negativas para aprovar antes de as publicar.</span></li>
           </ol>
         </div>
       </section>
 
-      <section class="block" aria-labelledby="contas">
-        <div><span class="k">03</span><h2 id="contas">Sem partilhar senhas</h2><p class="note">O hotel não me dá a sua senha. Em cada plataforma, cria-me um utilizador próprio e pode retirá-lo quando quiser.</p></div>
+      <section class="block rv" aria-labelledby="contas">
         <div>
-          <div class="checks">
-            <p class="grp">Um utilizador próprio em cada plataforma</p>
-            <ul>
-              <li><span><b>Booking.</b> Só com permissão para conteúdos e avaliações. Sem acesso a tarifas, pagamentos nem dados bancários.</span></li>
-              <li><span><b>Google.</b> Gestor da ficha do Google.</span></li>
-              <li><span><b>TripAdvisor.</b> Um utilizador no Centro de Gestão.</span></li>
-              <li><span><b>Site do hotel.</b> Um utilizador só para editar textos.</span></li>
-            </ul>
-          </div>
+          <div class="block-head"><span class="num">03</span><h2 id="contas">Sem partilhar senhas</h2></div>
+          <p class="note" style="max-width:24em">O hotel não me dá a sua senha. Em cada plataforma, cria-me um utilizador próprio e pode retirá-lo quando quiser.</p>
+        </div>
+        <div>
+          <h3>Um utilizador próprio em cada plataforma</h3>
+          <ul class="ticks">
+            <li><b>Booking.</b> Só com permissão para conteúdos e avaliações. Sem acesso a tarifas, pagamentos nem dados bancários.</li>
+            <li><b>Google.</b> Gestor da ficha do Google.</li>
+            <li><b>TripAdvisor.</b> Um utilizador no Centro de Gestão.</li>
+            <li><b>Site do hotel.</b> Um utilizador só para editar textos.</li>
+          </ul>
           <p class="note">Se o hotel não conseguir criar o utilizador, envio-lhe os textos prontos a colar, e o hotel publica.</p>
         </div>
       </section>
 
-      <section class="block" aria-labelledby="aprova">
-        <div><span class="k">04</span><h2 id="aprova">O que aprova</h2></div>
+      <section class="block rv" aria-labelledby="aprova">
+        <div class="block-head"><span class="num">04</span><h2 id="aprova">O que aprova</h2></div>
         <div>
-          <div class="checks">
-            <ul>
-              <li><span><b>Textos novos de descrição.</b> Envio-lhe antes de publicar. Só publico depois do seu sim.</span></li>
-              <li><span><b>Respostas a avaliações positivas e neutras.</b> Publico eu, no tom que aprovar no primeiro mês.</span></li>
-              <li><span><b>Respostas a avaliações negativas.</b> Queixas, pedidos de reembolso ou conflitos: envio-lhe primeiro e espero pelo seu sim.</span></li>
-            </ul>
-          </div>
+          <ul class="ticks">
+            <li><b>Textos novos de descrição.</b> Envio-lhe antes de publicar. Só publico depois do seu sim.</li>
+            <li><b>Respostas a avaliações positivas e neutras.</b> Publico eu, no tom que aprovar no primeiro mês.</li>
+            <li><b>Respostas a avaliações negativas.</b> Queixas, pedidos de reembolso ou conflitos: envio-lhe primeiro e espero pelo seu sim.</li>
+          </ul>
           <p class="note">Se preferir aprovar tudo, também pode. Nesse caso, o prazo das respostas depende de si.</p>
         </div>
       </section>
 
-      <section class="block" aria-labelledby="hotel">
-        <div><span class="k">05</span><h2 id="hotel">O que peço ao hotel</h2></div>
-        <div class="checks">
-          <ul>
-            <li><span>Criar os utilizadores na primeira semana.</span></li>
-            <li><span>Enviar fotos e novidades quando as houver: obras, novos serviços, eventos.</span></li>
-            <li><span>Estar na reunião mensal de 30 minutos, ou mandar alguém que decida.</span></li>
-          </ul>
-        </div>
+      <section class="block rv" aria-labelledby="hotel">
+        <div class="block-head"><span class="num">05</span><h2 id="hotel">O que peço ao hotel</h2></div>
+        <ul class="ticks">
+          <li>Criar os utilizadores na primeira semana.</li>
+          <li>Enviar fotos e novidades quando as houver: obras, novos serviços, eventos.</li>
+          <li>Estar na reunião mensal de 30 minutos, ou mandar alguém que decida.</li>
+        </ul>
       </section>
 
-      <section class="block" aria-labelledby="fora">
-        <div><span class="k">06</span><h2 id="fora">O que não está incluído</h2></div>
+      <section class="block rv" aria-labelledby="fora">
+        <div class="block-head"><span class="num">06</span><h2 id="fora">O que não está incluído</h2></div>
         <div>
-          <div class="checks no">
-            <ul>
-              <li><span>No site: design, mudanças técnicas e páginas novas. Só mudo textos.</span></li>
-              <li><span>Redes sociais, publicidade paga e fotografia.</span></li>
-              <li><span>Preços, disponibilidade, tarifas e políticas de cancelamento. Nunca mexo neles.</span></li>
-              <li><span>Promessas de aparecer na inteligência artificial. Prometo o trabalho e uma medição honesta.</span></li>
-            </ul>
-          </div>
+          <ul class="ticks no">
+            <li>No site: design, mudanças técnicas e páginas novas. Só mudo textos.</li>
+            <li>Redes sociais, publicidade paga e fotografia.</li>
+            <li>Preços, disponibilidade, tarifas e políticas de cancelamento. Nunca mexo neles.</li>
+            <li>Promessas de aparecer na inteligência artificial. Prometo o trabalho e uma medição honesta.</li>
+          </ul>
           <p class="note">Se num mês houver mais de 30 avaliações para responder, aviso antes e combinamos o que fazer.</p>
         </div>
       </section>
     </div>
   </div>
 
-  <section class="water flat rust rustband" data-agua="rust" id="cancelar" aria-labelledby="cancelar-t">
-    <div class="intro">
-      <span class="eyebrow" style="color:#f3d9cb">07</span>
-      <h2 class="h2" id="cancelar-t" style="margin-top:14px">Sem fidelização.</h2>
+  <section class="blue-panel end-panel on-blue" id="cancelar" aria-labelledby="cancelar-t">
+    <p class="tag rv"><i>[</i> 07 <i>]</i></p>
+    <h2 class="h2 rv" id="cancelar-t">Sem fidelização.</h2>
+    <div class="rv d1">
       <p>Cancela quando quiser, por email, com 30 dias de aviso. Paga o mês em curso, e eu termino o trabalho desse mês.</p>
       <p>O preço combinamos numa conversa curta, depois de receber o diagnóstico.</p>
     </div>
   </section>
-
-  <section class="water flat close" data-agua="teal" id="contacto-sec" aria-labelledby="contacto">
-    <svg class="mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="color:#f6f4e6;display:block;margin:0 auto"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" fill="currentColor"/></svg>
-    <h2 class="h2" id="contacto">Tudo começa pelo diagnóstico.</h2>
-    <p>Primeiro mostro-lhe onde o hotel está. Depois, se quiser, tratamos disto todos os meses.</p>
-    <div class="actions">
-      <a class="btn btn-cream" href="./#pedido">Pedir o diagnóstico</a>
-      <a class="btn btn-line" href="./#recebe">Ver o que recebe no diagnóstico</a>
-    </div>
-    <p class="contact">Já fez o diagnóstico? Escreva para <a href="mailto:henrique@olhardefora.pt?subject=Acompanhamento%20mensal">henrique@olhardefora.pt</a></p>
-  </section>
+  <div style="height:var(--block)"></div>
 </main>
 
-<footer class="site-foot">
-  <img src="assets/olhar-de-fora-logo.svg" alt="Olhar de Fora" width="150" height="28" loading="lazy">
-  <div class="r">
-    <p>Olhar de Fora · Henrique Reis · NIF&nbsp;222&nbsp;788&nbsp;992</p>
+<footer class="site-foot on-blue" id="contacto-sec">
+  <div class="foot-top">
+    <div>
+      <h2 class="h3" id="contacto">Tudo começa pelo diagnóstico.</h2>
+      <p style="margin-top:14px;max-width:26em">Primeiro mostro-lhe onde o hotel está. Depois, se quiser, tratamos disto todos os meses.</p>
+      <div class="actions">
+        <a class="btn btn-white" href="./#pedido"><span class="lbl">Pedir o diagnóstico</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+        <a class="link" href="./#recebe">Ver o que recebe no diagnóstico</a>
+      </div>
+      <p class="small" style="margin-top:22px">Já fez o diagnóstico? Escreva para <a href="mailto:henrique@olhardefora.pt?subject=Acompanhamento%20mensal">henrique@olhardefora.pt</a></p>
+    </div>
+    <nav class="foot-links" aria-label="Rodapé">
+      <a href="./#medida">Medição</a>
+      <a href="./#recebe">O que recebe</a>
+      <a href="./#mensal">Mensal</a>
+      <a href="./#perguntas">Perguntas</a>
+    </nav>
+    <div class="foot-links">
+      <a href="mailto:henrique@olhardefora.pt?subject=Acompanhamento%20mensal">henrique@olhardefora.pt</a>
+      <a href="tel:+351915611024">915 611 024</a>
+    </div>
+  </div>
+  <div class="foot-base">
+    <p>Olhar de Fora · Henrique Reis</p>
     <p>Os contactos dos hotéis vêm dos seus sites públicos. Para não receber mais emails, basta pedir.</p>
   </div>
 </footer>
 
 <script type="module" src="assets/js/site.js"></script>
-<script type="module">
-import { agua } from './assets/js/agua.js';
-import { plot } from './assets/js/hairline-plot.js';
-agua(document);
-var el = document.getElementById('grafico');
-if (el) plot(el, { theme:'light', intensity:0.5, label:'Um gráfico de barras ainda vazio. As barras levantam quando o cursor passa por cima.', play: !window.matchMedia('(prefers-reduced-motion: reduce)').matches });
-</script>
 </body>
 </html>
