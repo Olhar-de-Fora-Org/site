@@ -424,3 +424,8 @@ ol.ticks li::before{content:counter(s);background:none;border:1px solid var(--so
   .foot-top{grid-template-columns:1fr}
   .about-side{align-items:flex-start}
 }
+
+/* Privacy page: running text inside a block */
+.prose p+p,.prose ul+p,.prose p+ul{margin-top:14px}
+.prose a,.foot-base a{text-decoration:underline;text-underline-offset:.15em}
+.statement .small{font-size:16px;letter-spacing:-.02em;color:var(--muted);margin-top:12px}
