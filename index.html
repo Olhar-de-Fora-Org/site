@@ -99,7 +99,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/estilo.css?v=20261208c">
+<link rel="stylesheet" href="assets/estilo.css?v=20261208i">
 </head>
 <body>
 <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
@@ -120,7 +120,7 @@
 
 <main id="conteudo">
   <section class="hero" aria-labelledby="titulo">
-    <p class="giant" aria-hidden="true">Olhar de Fora</p>
+    <p class="giant giant-split" aria-hidden="true"><span>Olhar de</span> <span>Fora</span></p>
     <div class="panel hero-panel on-blue">
       <h1 id="titulo">A inteligência artificial recomenda o seu hotel na época&nbsp;baixa?</h1>
       <div class="hero-fig">
@@ -135,32 +135,31 @@
       </div>
       <div class="floats">
         <div class="float f1"><small>Diagnóstico Época&nbsp;Baixa</small><b>149&nbsp;€</b>Só paga depois de o receber.</div>
-        <div class="float f2"><small>Exemplo · não é cliente</small><b>9 em 180</b>respostas
-          <div class="mini-bars" aria-hidden="true"><i class="me" style="height:15%"></i><i style="height:100%"></i><i style="height:90%"></i><i style="height:63%"></i></div>
+        <div class="float f2"><small>Exemplo real · não é cliente</small>
+          <ul class="vs">
+            <li class="me"><span>Hotel X</span><i style="--w:15%"></i><b>9</b></li>
+            <li><span>Concorrente</span><i style="--w:100%"></i><b>60</b></li>
+          </ul>
+          Vezes recomendado, em 180 respostas do ChatGPT, Perplexity e Gemini.
         </div>
       </div>
     </div>
   </section>
 
   <section class="strip" aria-label="Onde meço e onde corrijo">
-    <p>Onde meço e onde corrijo</p>
-    <div class="marquee">
-      <ul>
-        <li><img src="assets/marcas/chatgpt.svg" alt="" width="24" height="24" loading="lazy">ChatGPT</li><li><img src="assets/marcas/perplexity.svg" alt="" width="24" height="24" loading="lazy">Perplexity</li><li><img src="assets/marcas/gemini.svg" alt="" width="24" height="24" loading="lazy">Gemini</li><li><img src="assets/marcas/booking.svg" alt="" width="24" height="24" loading="lazy">Booking</li><li><img src="assets/marcas/tripadvisor.svg" alt="" width="24" height="24" loading="lazy">TripAdvisor</li><li><img src="assets/marcas/google.svg" alt="" width="24" height="24" loading="lazy">Google</li>
-        <li aria-hidden="true"><img src="assets/marcas/chatgpt.svg" alt="" width="24" height="24" loading="lazy">ChatGPT</li><li aria-hidden="true"><img src="assets/marcas/perplexity.svg" alt="" width="24" height="24" loading="lazy">Perplexity</li><li aria-hidden="true"><img src="assets/marcas/gemini.svg" alt="" width="24" height="24" loading="lazy">Gemini</li><li aria-hidden="true"><img src="assets/marcas/booking.svg" alt="" width="24" height="24" loading="lazy">Booking</li><li aria-hidden="true"><img src="assets/marcas/tripadvisor.svg" alt="" width="24" height="24" loading="lazy">TripAdvisor</li><li aria-hidden="true"><img src="assets/marcas/google.svg" alt="" width="24" height="24" loading="lazy">Google</li>
-      </ul>
-    </div>
+    <div class="where"><p>Onde meço</p><ul><li><img src="assets/marcas/chatgpt.svg" alt="" width="24" height="24" loading="lazy">ChatGPT</li><li><img src="assets/marcas/perplexity.svg" alt="" width="24" height="24" loading="lazy">Perplexity</li><li><img src="assets/marcas/gemini.svg" alt="" width="24" height="24" loading="lazy">Gemini</li></ul></div>
+    <div class="where"><p>Onde corrijo</p><ul><li><img src="assets/marcas/booking.svg" alt="" width="24" height="24" loading="lazy">Booking</li><li><img src="assets/marcas/tripadvisor.svg" alt="" width="24" height="24" loading="lazy">TripAdvisor</li><li><img src="assets/marcas/google.svg" alt="" width="24" height="24" loading="lazy">Google</li></ul></div>
   </section>
 
   <section class="section tight" id="medida" aria-labelledby="medida-t">
     <div class="sec-head">
       <p class="tag rv"><i>[</i> Medição <i>]</i></p>
       <h2 class="h2 rv" id="medida-t">Um exemplo real, medido.</h2>
-      <p class="rv d1">20 perguntas de turistas, em inglês, no ChatGPT, Perplexity e Gemini, cada uma feita 3 vezes. Um hotel real no Douro, que medi por minha iniciativa. Não é cliente, e não mostro o nome.</p>
+      <p class="rv d1">20 perguntas de turistas, em inglês, no ChatGPT, Perplexity e Gemini, cada uma feita 3 vezes. Em inglês porque é a língua da maioria dos turistas estrangeiros. Um hotel real no Douro, que medi por minha iniciativa. Não é cliente, e não mostro o nome.</p>
     </div>
-    <div class="split" data-figs>
+    <div class="split">
       <div class="fig-card rv">
-        <figure class="chart" data-fig="1" aria-labelledby="c1">
+        <figure class="chart" aria-labelledby="c1">
           <ul class="bars">
             <li class="me"><span class="lbl">Hotel X</span><span class="trk"><span class="bar" style="--w:15%"></span></span><span class="val">9</span></li>
             <li><span class="lbl">Concorrente A</span><span class="trk"><span class="bar" style="--w:100%"></span></span><span class="val">60</span></li>
@@ -169,7 +168,7 @@
           </ul>
           <figcaption id="c1"><b>Figura 1</b> · Quantas vezes cada hotel é recomendado, em 180 respostas. Como medi: 20 perguntas de turistas, no ChatGPT, Perplexity e Gemini, cada uma feita 3 vezes, a 19, 22 e 24 nov 2026.</figcaption>
         </figure>
-        <figure class="chart" data-fig="2" aria-labelledby="c2" hidden>
+        <figure class="chart" aria-labelledby="c2">
           <ul class="bars">
             <li><span class="lbl">Sites de reservas</span><span class="trk"><span class="bar" style="--w:86.5%"></span></span><span class="val">35&nbsp;%</span></li>
             <li><span class="lbl">Sites de avaliações</span><span class="trk"><span class="bar" style="--w:73.3%"></span></span><span class="val">29&nbsp;%</span></li>
@@ -178,41 +177,27 @@
           <figcaption id="c2"><b>Figura 2</b> · De onde vêm as fontes que o ChatGPT cita sobre hotéis. Cerca de 6 em cada 10 são sites de reservas e de avaliações. Fonte: Local Falcon, The Hotel AI Visibility Index, 17 de setembro de 2026: 998 hotéis nos EUA.</figcaption>
         </figure>
       </div>
-      <ol class="nlist rv d1">
-        <li class="on" data-show="1">
-          <button type="button" aria-expanded="true" aria-controls="m1"><span class="num">01</span><h3>O hotel aparece 9 vezes em 180 respostas.</h3></button>
-          <div class="more" id="m1"><div>
+      <ol class="nlist static rv d1">
+        <li class="on">
+          <div class="nhead"><span class="num">01</span><h3>O hotel aparece 9 vezes em 180 respostas.</h3></div>
+          <div class="more"><div>
             <p>O concorrente mais visto aparece 60 vezes.</p>
             <p class="meta">Medido a 19, 22 e 24 nov 2026 · ChatGPT / Perplexity / Gemini</p>
           </div></div>
         </li>
-        <li data-show="2">
-          <button type="button" aria-expanded="false" aria-controls="m2"><span class="num">02</span><h3>Porquê a Booking, e não o site.</h3></button>
-          <div class="more" id="m2"><div>
+        <li class="on">
+          <div class="nhead"><span class="num">02</span><h3>Porquê a Booking, e não o site.</h3></div>
+          <div class="more"><div>
             <p>Um estudo nos EUA analisou quase 1.000 hotéis (Local Falcon, setembro de 2026). Cerca de 6 em cada 10 fontes que o ChatGPT usa são sites de reservas, como a Booking, e de avaliações. Os sites das cadeias de hotéis contam só cerca de 7&nbsp;%. <a href="https://www.localfalcon.com/research/the-hotel-ai-visibility-index">Ler o estudo</a>. A empresa que fez o estudo vende ferramentas de medição.</p>
-            <div class="fig-inline"><figure class="chart" aria-labelledby="c2b">
-          <ul class="bars">
-            <li><span class="lbl">Sites de reservas</span><span class="trk"><span class="bar" style="--w:86.5%"></span></span><span class="val">35&nbsp;%</span></li>
-            <li><span class="lbl">Sites de avaliações</span><span class="trk"><span class="bar" style="--w:73.3%"></span></span><span class="val">29&nbsp;%</span></li>
-            <li><span class="lbl">Sites das cadeias</span><span class="trk"><span class="bar" style="--w:17.3%"></span></span><span class="val">7&nbsp;%</span></li>
-          </ul>
-          <figcaption id="c2b"><b>Figura 2</b> · De onde vêm as fontes que o ChatGPT cita sobre hotéis. Cerca de 6 em cada 10 são sites de reservas e de avaliações. Fonte: Local Falcon, The Hotel AI Visibility Index, 17 de setembro de 2026: 998 hotéis nos EUA.</figcaption>
-        </figure></div>
           </div></div>
         </li>
-        <li data-show="1">
-          <button type="button" aria-expanded="false" aria-controls="m3"><span class="num">03</span><h3>O que as agências tratam, e o que eu trato.</h3></button>
-          <div class="more" id="m3"><div>
+        <li class="on">
+          <div class="nhead"><span class="num">03</span><h3>O que as agências tratam, e o que eu trato.</h3></div>
+          <div class="more"><div>
             <div class="pair">
               <p><b>As agências tratam</b>Do site<br>Dos anúncios</p>
               <p><b>Eu trato</b>Booking e TripAdvisor<br>Ficha do Google e avaliações</p>
             </div>
-          </div></div>
-        </li>
-        <li data-show="1">
-          <button type="button" aria-expanded="false" aria-controls="m4"><span class="num">04</span><h3>O diagnóstico não mexe no seu site.</h3></button>
-          <div class="more" id="m4"><div>
-            <p>As correções do site só as faço no acompanhamento mensal.</p>
           </div></div>
         </li>
       </ol>
@@ -226,7 +211,7 @@
       <p class="rv d1">Em português, entregue em 48 horas. No máximo 5 por semana. O diagnóstico vale sozinho: não tem de contratar mais nada.</p>
     </div>
     <ol class="cells groups">
-      <li class="cell rv"><h3>O que meço</h3><ul><li>20 perguntas de turistas, em inglês, no ChatGPT, Perplexity e Gemini, cada uma feita 3 vezes.</li><li>Quantas vezes o seu hotel aparece, e que concorrentes aparecem no seu lugar.</li></ul></li>
+      <li class="cell rv"><h3>O que meço</h3><ul><li>20 perguntas de turistas, em inglês (a língua da maioria dos turistas estrangeiros), no ChatGPT, Perplexity e Gemini, cada uma feita 3 vezes.</li><li>Quantas vezes o seu hotel aparece, e que concorrentes aparecem no seu lugar.</li></ul></li>
       <li class="cell lead rv d1"><h3>O que lhe dou para fazer</h3><ul><li><b>Até 10 correções</b>, da mais importante para a menos: Booking, TripAdvisor, Google e avaliações.</li><li><b>Uma nova descrição para a Booking</b>, em português e inglês, pronta a colar.</li><li>Uma folha de tarefas para a receção ou para a agência.</li></ul></li>
       <li class="cell rv d2"><h3>Depois de 30 dias</h3><ul><li>Uma pergunta para o check-in, para contar os hóspedes que vêm pela IA.</li><li>Uma nova medição grátis, para ver o que mudou.</li></ul></li>
       <li class="cell offer rv d3"><span class="price">149&nbsp;€</span><p>Só paga depois de o receber.</p><a class="btn" href="#pedido"><span class="lbl">Pedir o diagnóstico</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></li>
@@ -278,21 +263,21 @@
         <h2 class="h2" id="vagas">Peça o diagnóstico. Só paga depois de o receber.</h2>
         <ol class="steps">
           <li><span class="num">01</span><p><b>Pede aqui.</b>Só precisa do nome do hotel e do seu email.</p></li>
-          <li><span class="num">02</span><p><b>Recebe o diagnóstico em 48 horas.</b>Em PDF, em português, no seu email.</p></li>
+          <li><span class="num">02</span><p><b>Recebe o diagnóstico em 48 horas.</b>Confirmo o pedido no mesmo dia útil. O PDF chega 48 horas depois, em português.</p></li>
           <li><span class="num">03</span><p><b>Paga 149&nbsp;€ depois de o ler.</b>Por transferência, com fatura e NIF.</p></li>
         </ol>
         <p class="muted order-note">Faço no máximo 5 diagnósticos por semana. Também pode escrever para <a href="mailto:henrique@olhardefora.pt">henrique@olhardefora.pt</a>.</p>
       </div>
       <div class="form-card rv d1">
         <div class="chips"><span>Diagnóstico</span><span>149&nbsp;€</span><span>48 horas</span></div>
-        <form action="https://api.web3forms.com/submit" method="POST" data-pedido>
+        <form action="https://api.web3forms.com/submit" method="POST" data-pedido novalidate>
           <input type="hidden" name="access_key" value="38bc2e08-59b2-4092-9aeb-eadf93d5ea14">
           <input type="hidden" name="subject" value="Pedido: Diagnóstico Época Baixa">
           <input type="hidden" name="from_name" value="Site Olhar de Fora">
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="f"><label for="p-hotel">Nome do hotel</label><input id="p-hotel" name="hotel" required autocomplete="organization"></div>
-          <div class="f"><label for="p-email">O seu email</label><input id="p-email" name="email" type="email" required autocomplete="email" spellcheck="false"></div>
-          <div class="f"><label for="p-link">Página na Booking <small>opcional</small></label><input id="p-link" name="booking" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Ex.: booking.com/hotel/pt/…"></div>
+          <div class="f"><label for="p-hotel">Nome do hotel</label><input id="p-hotel" name="hotel" required autocomplete="organization" aria-describedby="e-hotel"><p class="f-erro" id="e-hotel" hidden></p></div>
+          <div class="f"><label for="p-email">O seu email</label><input id="p-email" name="email" type="email" required autocomplete="email" spellcheck="false" aria-describedby="e-email"><p class="f-erro" id="e-email" hidden></p></div>
+          <div class="f"><label for="p-link">Página na Booking <small>opcional</small></label><input id="p-link" name="booking" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Ex.: booking.com/hotel/pt/…" aria-describedby="e-booking"><p class="f-erro" id="e-booking" hidden></p></div>
           <button class="btn" type="submit"><span class="lbl">Pedir o diagnóstico</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
           <p class="privacy" data-estado aria-live="polite">Recebo o pedido no meu email e respondo-lhe. Uso estes dados só para isso.</p>
           <p class="privacy"><a href="privacidade.html">Política de privacidade</a></p>
@@ -344,6 +329,6 @@
   </div>
 </footer>
 
-<script type="module" src="assets/js/site.js?v=20261208b"></script>
+<script type="module" src="assets/js/site.js?v=20261208e"></script>
 </body>
 </html>

@@ -53,7 +53,7 @@ function go(el) {
   els.forEach((e) => io.observe(e));
 })();
 
-/* Numbered lists: one item open at a time. An item can also choose the figure shown beside the list. */
+/* Numbered lists: one item open at a time. */
 function accordion(list, onOpen) {
   const items = $$(':scope > li', list);
   function open(li) {
@@ -66,16 +66,6 @@ function accordion(list, onOpen) {
   }
   items.forEach((li) => $('button', li).addEventListener('click', () => open(li)));
 }
-$$('[data-figs]').forEach((box) => {
-  const figs = $$('[data-fig]', box);
-  accordion($('.nlist', box), (li) => {
-    figs.forEach((f) => {
-      const on = f.dataset.fig === li.dataset.show;
-      if (on && f.hidden) { f.classList.remove('go'); f.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => go(f))); }
-      else if (!on) f.hidden = true;
-    });
-  });
-});
 $$('[data-stack]').forEach((list) => accordion(list));
 
 /* Rules: one statement at a time. Arrows, swipe and keys. Never moves on its own. */
@@ -98,32 +88,59 @@ $$('.slider').forEach((box) => {
 });
 
 /* Order form: sends through Web3Forms and replaces itself with a thank-you note. */
-/* Validation messages in Portuguese instead of the browser's own. */
-$$('form[data-pedido]').forEach((f) => {
-  const msg = { hotel: 'Escreva o nome do hotel.', email: 'Escreva o seu email.' };
-  $$('input[required]', f).forEach((i) => {
-    i.addEventListener('invalid', () => {
-      i.setCustomValidity(i.validity.valueMissing ? msg[i.name] || 'Preencha este campo.'
-        : i.validity.typeMismatch ? 'Este email parece incompleto. Exemplo: nome@hotel.pt' : '');
-    });
-    i.addEventListener('input', () => i.setCustomValidity(''));
-  });
+/* Validation: Portuguese messages written under each field (not the browser's vanishing popups).
+   Fields are checked on submit, then again as the visitor corrects them. */
+const erroDe = (i) => {
+  const v = i.value.trim();
+  if (i.name === 'hotel' && !v) return 'Escreva o nome do hotel.';
+  if (i.name === 'email') {
+    if (!v) return 'Escreva o seu email.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Este email parece incompleto. Exemplo: nome@hotel.pt';
+  }
+  if (i.name === 'booking' && v && !/booking\./i.test(v)) return 'Este link não parece ser da Booking. Pode deixar o campo vazio.';
+  return '';
+};
+const marca = (i) => {
+  const m = erroDe(i), p = document.getElementById(i.getAttribute('aria-describedby'));
+  i.setAttribute('aria-invalid', m ? 'true' : 'false');
+  if (p) { p.textContent = m; p.hidden = !m; }
+  return !m;
+};
+const valido = (f) => {
+  const campos = $$('input[aria-describedby]', f);
+  const maus = campos.filter((i) => !marca(i));
+  campos.forEach((i) => { i.dataset.visto = '1'; });
+  if (maus.length) maus[0].focus();
+  return !maus.length;
+};
+$$('form[data-pedido] input[aria-describedby]').forEach((i) => {
+  i.addEventListener('input', () => { if (i.dataset.visto) marca(i); });
+  i.addEventListener('blur', () => { if (i.dataset.visto) marca(i); });
 });
 $$('form[data-pedido]').forEach((f) => {
   const estado = $('[data-estado]', f), botao = $('button[type=submit]', f), texto = estado.textContent;
   const rotulo = (t) => { const l = $('.lbl', botao); l.dataset.t = t; $('span', l).textContent = t; };
   f.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (!valido(f)) return;
     botao.disabled = true; rotulo('A enviar…'); estado.classList.remove('erro'); estado.textContent = texto;
     fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) })
       .then((r) => r.json().then((d) => { if (!r.ok || !d.success) throw new Error(d.message); }))
       .then(() => {
-        const hotel = $('[name=hotel]', f).value.trim();
-        const ok = document.createElement('div'); ok.className = 'feito'; ok.setAttribute('role', 'status'); ok.tabIndex = -1;
-        const p1 = document.createElement('p'); p1.textContent = 'Obrigado. Recebi o pedido' + (hotel ? ' do ' + hotel : '') + '.';
-        const p2 = document.createElement('p'); p2.textContent = 'Respondo-lhe por email, para o endereço que indicou. O diagnóstico chega 48 horas depois de eu confirmar o pedido.';
-        const p3 = document.createElement('p'); p3.className = 'assina'; p3.textContent = 'Henrique Reis';
-        ok.append(p1, p2, p3); f.replaceWith(ok); ok.focus();
+        const hotel = $('[name=hotel]', f).value.trim(), email = $('[name=email]', f).value.trim();
+        const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n; };
+        const ok = el('div', 'feito'); ok.setAttribute('role', 'status'); ok.tabIndex = -1;
+        /* "para «Nome»" avoids the do/da error with names such as "Quinta" or "Casa". */
+        const p1 = el('p', '', hotel ? 'Obrigado. Recebi o pedido para «' + hotel + '».' : 'Obrigado. Recebi o seu pedido.');
+        const p2 = el('p', '', 'Respondo no mesmo dia útil para ');
+        p2.append(el('b', '', email), ', a confirmar o pedido. Não tem de fazer mais nada.');
+        const p2b = el('p', '', 'O diagnóstico chega 48 horas depois. Só paga 149 € depois de o ler.');
+        const p3 = el('p', 'feito-nota', 'Não vê a minha resposta? Veja a pasta de spam. Se o email estiver errado, escreva para ');
+        const m = el('a', '', 'henrique@olhardefora.pt'); m.href = 'mailto:henrique@olhardefora.pt';
+        p3.append(m, '.');
+        const p4 = el('p', 'feito-nota'); const ex = el('a', '', 'Ver o exemplo de diagnóstico'); ex.href = '#exemplo'; p4.append(ex);
+        const p5 = el('p', 'assina', 'Henrique Reis');
+        ok.append(p1, p2, p2b, p3, p4, p5); f.replaceWith(ok); ok.focus();
       })
       .catch(() => {
         botao.disabled = false; rotulo('Pedir o diagnóstico'); estado.classList.add('erro');
