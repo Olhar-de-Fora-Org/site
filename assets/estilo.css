@@ -238,7 +238,7 @@ p a,.site-foot a,.privacy a{padding-block:12px}
 .ex-side figure{display:grid;grid-template-columns:clamp(96px,9vw,132px) 1fr;gap:18px;align-items:center}
 .ex-side .sheet{padding:8px;border-radius:12px}
 .ex-side h3{font-size:clamp(18px,1.5vw,22px);margin:0 0 4px}
-.examples h3 small{font-size:.6em;font-weight:400;color:var(--muted);letter-spacing:-.02em;white-space:nowrap}
+.examples h3 small{font-size:max(14px,.55em);font-weight:400;color:var(--muted);letter-spacing:-.02em;white-space:nowrap}
 /* the summary page is cropped to its content; the sheet fades at the cut */
 .ex-main .sheet{display:block;position:relative;overflow:hidden}
 .ex-main .sheet::after{content:"";position:absolute;inset:auto 0 0;height:12%;background:linear-gradient(transparent,#fff);pointer-events:none}
