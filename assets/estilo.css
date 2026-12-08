@@ -75,13 +75,10 @@ p a,.site-foot a,.privacy a{padding-block:12px}
 .menu-btn span{display:block;width:18px;height:1.5px;background:var(--ink);box-shadow:0 6px 0 var(--ink);transform:translateY(-3px)}
 
 /* ---------- hero: giant word behind a blue panel ---------- */
-.hero{--fw:clamp(270px,24vw,380px);--gw:min(13.2vw,(100vw - 2*var(--inset) - var(--fw)*.5)/9.2);padding:calc(var(--header) + clamp(20px,4vw,56px)) var(--inset) 0}
+.hero{container-type:inline-size;--fw:clamp(270px,24vw,380px);--gw:calc(100cqw / 7.14);padding:calc(var(--header) + clamp(20px,4vw,56px)) var(--inset) 0}
 .hero .giant{font-size:var(--gw)}
 .giant{margin:0;font-size:13.2vw;font-weight:700;line-height:.86;letter-spacing:-.07em;text-transform:uppercase;text-align:center;white-space:nowrap;color:var(--soft);user-select:none}
 .hero .giant{margin-bottom:clamp(6px,1vw,14px)}
-.giant-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(var(--fw)*.5)}
-.giant-split span:first-child{justify-self:end}
-.giant-split span:last-child{justify-self:start}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero-price{display:none}
 .hero-side p,.cells-note{text-wrap:pretty}
@@ -356,7 +353,6 @@ ol.ticks li::before{content:counter(s);background:none;border:1px solid var(--so
   .hero-panel{grid-template-columns:1fr;justify-items:start;padding-bottom:26px}
   .hero{--fw:min(72vw,290px)}
   /* small screens: the word sits whole above the panel, the photo starts inside it */
-  .hero{--gw:13.2vw}
   .hero-fig{order:-1;justify-self:center;margin-top:0;margin-bottom:0;width:var(--fw);aspect-ratio:1/1;overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
   .hero-fig img{filter:none}
   .hero-side{justify-self:start}
@@ -368,7 +364,6 @@ ol.ticks li::before{content:counter(s);background:none;border:1px solid var(--so
   .hero .f1{display:none}
   .hero-price{display:flex;align-items:baseline;gap:10px;margin:18px 0 0;font-size:16px;line-height:1.3}
   .hero-price b{font-size:28px;font-weight:500;letter-spacing:-.05em}
-  .giant-split{display:block}
   .f2-t{display:none}
   .hero{--fw:min(48vw,190px)}
   .hero-panel h1{font-size:clamp(28px,7.4vw,34px)}
@@ -403,9 +398,10 @@ ol.ticks li::before{content:counter(s);background:none;border:1px solid var(--so
 /* Short laptop screens (1366x768, 1280x720): the question, the sentence and the button
    must sit in the first screen. The giant word and the cut-out shrink with the screen height. */
 @media (min-width:901px) and (max-height:900px){
-  .hero{--gw:min(13.2vw,15svh,(100vw - 2*var(--inset) - var(--fw)*.5)/9.2);padding-top:calc(var(--header) + 12px)}
+  .hero{padding-top:calc(var(--header) + 12px)}
   .hero{--fw:min(clamp(270px,24vw,380px),calc((100svh - var(--header) - 40px)/1.884))}
   .hero .float{margin-top:16px}
+  .hero-panel h1{font-size:clamp(30px,3.1vw,44px)}
   .hero-m{--gw:min(11.2vw,13svh)}
   .m-panel{min-height:0;padding-top:24px;padding-bottom:24px}
   .m-panel h1{font-size:clamp(32px,3.4vw,48px)}
