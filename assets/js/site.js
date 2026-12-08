@@ -98,6 +98,17 @@ $$('.slider').forEach((box) => {
 });
 
 /* Order form: sends through Web3Forms and replaces itself with a thank-you note. */
+/* Validation messages in Portuguese instead of the browser's own. */
+$$('form[data-pedido]').forEach((f) => {
+  const msg = { hotel: 'Escreva o nome do hotel.', email: 'Escreva o seu email.' };
+  $$('input[required]', f).forEach((i) => {
+    i.addEventListener('invalid', () => {
+      i.setCustomValidity(i.validity.valueMissing ? msg[i.name] || 'Preencha este campo.'
+        : i.validity.typeMismatch ? 'Este email parece incompleto. Exemplo: nome@hotel.pt' : '');
+    });
+    i.addEventListener('input', () => i.setCustomValidity(''));
+  });
+});
 $$('form[data-pedido]').forEach((f) => {
   const estado = $('[data-estado]', f), botao = $('button[type=submit]', f), texto = estado.textContent;
   const rotulo = (t) => { const l = $('.lbl', botao); l.dataset.t = t; $('span', l).textContent = t; };
@@ -110,8 +121,9 @@ $$('form[data-pedido]').forEach((f) => {
         const hotel = $('[name=hotel]', f).value.trim();
         const ok = document.createElement('div'); ok.className = 'feito'; ok.setAttribute('role', 'status'); ok.tabIndex = -1;
         const p1 = document.createElement('p'); p1.textContent = 'Obrigado. Recebi o pedido' + (hotel ? ' do ' + hotel : '') + '.';
-        const p2 = document.createElement('p'); p2.textContent = 'Respondo-lhe por email, para o endereço que indicou.';
-        ok.append(p1, p2); f.replaceWith(ok); ok.focus();
+        const p2 = document.createElement('p'); p2.textContent = 'Respondo-lhe por email, para o endereço que indicou. O diagnóstico chega 48 horas depois de eu confirmar o pedido.';
+        const p3 = document.createElement('p'); p3.className = 'assina'; p3.textContent = 'Henrique Reis';
+        ok.append(p1, p2, p3); f.replaceWith(ok); ok.focus();
       })
       .catch(() => {
         botao.disabled = false; rotulo('Pedir o diagnóstico'); estado.classList.add('erro');
