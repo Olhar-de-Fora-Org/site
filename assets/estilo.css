@@ -432,7 +432,7 @@ ol.ticks li::before{content:counter(s);background:none;border:1px solid var(--so
   .m-panel .tag{grid-column:1}
   .m-panel h1{grid-column:1;grid-row:2}
   .m-photo{grid-column:2;grid-row:1/3;aspect-ratio:3/4;align-self:stretch}
-  .m-panel>div.rv{grid-column:3;grid-row:2}
+  .m-panel>div.m-side{grid-column:3;grid-row:2}
   /* the two cards sit in the panel grid, above the headline and above the lede, so they never cover text */
   .hero .floats{display:contents}
   .hero-panel{grid-template-rows:1fr auto}
@@ -443,12 +443,17 @@ ol.ticks li::before{content:counter(s);background:none;border:1px solid var(--so
   .hero .f1{grid-area:1/1;justify-self:start;margin-left:clamp(0px,3vw,48px)}
   .hero .f2{grid-area:1/3;justify-self:end;margin-right:clamp(0px,3vw,48px)}
 }
+.hero-m{--gw:11.2vw}
 /* Short laptop screens (1366x768, 1280x720): the question, the sentence and the button
    must sit in the first screen. The giant word and the cut-out shrink with the screen height. */
 @media (min-width:901px) and (max-height:900px){
   .hero{--gw:min(13.2vw,15svh);padding-top:calc(var(--header) + 12px)}
   .hero-fig{width:min(clamp(300px,28vw,440px),calc((100svh - var(--header) - 40px)/1.884))}
   .hero .float{margin-top:16px}
+  .hero-m{--gw:min(11.2vw,13svh)}
+  .m-panel{min-height:0;padding-top:24px;padding-bottom:24px}
+  .m-panel h1{font-size:clamp(32px,3.4vw,48px)}
+  .m-photo{max-height:calc(100svh - var(--header) - 13svh - 120px)}
 }
 @media (max-width:600px){
   body{font-size:17px}
