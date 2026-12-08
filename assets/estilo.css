@@ -458,3 +458,8 @@ ol.ticks li::before{content:counter(s);background:none;border:1px solid var(--so
 .statement .optout .small{margin:0;font-size:15px;line-height:1.5}
 .foot-slim .foot-top{grid-template-columns:auto auto;justify-content:start}
 @media (max-width:600px){.foot-slim .foot-top{grid-template-columns:1fr}}
+/* WhatsApp symbol link: footer icon (44px tap area) and inline icon before the word */
+.foot-links a.wa{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;margin-left:-10px}
+.wa svg{width:26px;height:26px}
+.wa-in{white-space:nowrap}
+.wa-in svg{display:inline-block;width:1em;height:1em;margin-right:.3em;vertical-align:-.14em}
