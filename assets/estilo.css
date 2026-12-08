@@ -59,7 +59,8 @@ button{font:inherit;letter-spacing:inherit;color:inherit}
 .btn-dark{background:var(--black)}
 .btn-dark:hover{background:#262626}
 .btn[disabled]{opacity:.6;cursor:default}
-.link{display:inline-block;font-size:16px;font-weight:500;text-underline-offset:4px}
+.link{display:inline-block;font-size:16px;font-weight:500;text-underline-offset:4px;padding-block:12px}
+p a,.site-foot a,.privacy a{padding-block:12px}
 .actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
 
 /* ---------- header ---------- */
@@ -237,6 +238,10 @@ button{font:inherit;letter-spacing:inherit;color:inherit}
 .ex-side figure{display:grid;grid-template-columns:clamp(96px,9vw,132px) 1fr;gap:18px;align-items:center}
 .ex-side .sheet{padding:8px;border-radius:12px}
 .ex-side h3{font-size:clamp(18px,1.5vw,22px);margin:0 0 4px}
+.examples h3 small{font-size:.6em;font-weight:400;color:var(--muted);letter-spacing:-.02em;white-space:nowrap}
+/* the summary page is cropped to its content; the sheet fades at the cut */
+.ex-main .sheet{display:block;position:relative;overflow:hidden}
+.ex-main .sheet::after{content:"";position:absolute;inset:auto 0 0;height:12%;background:linear-gradient(transparent,#fff);pointer-events:none}
 .stagger{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px);align-items:start}
 .stagger figure{margin:0}
 .stagger figure:nth-child(2){margin-top:clamp(40px,8vw,120px)}
@@ -472,6 +477,17 @@ ol.ticks li::before{content:counter(s);background:none;border:1px solid var(--so
 }
 @media (max-width:600px){
   body{font-size:17px}
+  /* shorter page on phones: less air between sections, no second founder photo (his face is in the first screen),
+     Figura 2 only as text in item 02, the three sample pages side by side */
+  :root{--block:56px}
+  .founder .photo-card{display:none}
+  .fig-card .chart+.chart{display:none}
+  .ex-side{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .ex-side figure{grid-template-columns:1fr;gap:8px;align-items:start}
+  .ex-side figcaption p{display:none}
+  .ex-side h3{font-size:15px;line-height:1.25}
+  .ex-side h3 small{display:none}
+  .ex-side .sheet{padding:4px;border-radius:8px}
   .site-head{gap:10px}
   .head-cta .btn{min-height:44px;padding:4px 14px;font-size:14px;white-space:nowrap}
   .head-cta .btn .tile{display:none}
