@@ -134,7 +134,7 @@ $$('form[data-pedido]').forEach((f) => {
         const p1 = el('p', '', hotel ? 'Obrigado. Recebi o pedido para «' + hotel + '».' : 'Obrigado. Recebi o seu pedido.');
         const p2 = el('p', '', 'Respondo no mesmo dia útil para ');
         p2.append(el('b', '', email), ', a confirmar o pedido. Não tem de fazer mais nada.');
-        const p2b = el('p', '', 'O diagnóstico chega 48 horas depois. Só paga 149 € depois de o ler.');
+        const p2b = el('p', '', 'O diagnóstico chega até 48 horas depois. Paga 149 € depois de o ler, em 7 dias.');
         const p3 = el('p', 'feito-nota', 'Não vê a minha resposta? Veja a pasta de spam. Se o email estiver errado, escreva para ');
         const m = el('a', '', 'henrique@olhardefora.pt'); m.href = 'mailto:henrique@olhardefora.pt';
         p3.append(m, '.');
