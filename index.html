@@ -99,7 +99,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/estilo.css?v=20261208n">
+<link rel="stylesheet" href="assets/estilo.css?v=20261208p">
 </head>
 <body>
 <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
@@ -131,13 +131,14 @@
           <a class="btn btn-white" href="#pedido"><span class="lbl">Pedir o diagnóstico</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
           <a class="link" href="#exemplo">Ver um exemplo</a>
         </div>
+        <p class="hero-price"><b>149&nbsp;€</b> Só paga depois de o receber.</p>
       </div>
       <div class="floats">
         <div class="float f1"><small>Diagnóstico Época&nbsp;Baixa</small><b>149&nbsp;€</b>Só paga depois de o receber.</div>
         <div class="float f2"><small>Exemplo real · não é cliente</small><p class="f2-t">Quantas vezes o ChatGPT, o Perplexity e o Gemini recomendam:</p>
           <ul class="vs">
-            <li class="me"><span>Hotel X</span><i style="--w:15%"></i><b>9</b></li>
-            <li><span>Concorrente</span><i style="--w:100%"></i><b>60</b></li>
+            <li class="me"><span>Hotel X</span><span class="trk"><i style="--w:15%"></i></span><b>9</b></li>
+            <li><span>Concorrente A</span><span class="trk"><i style="--w:100%"></i></span><b>60</b></li>
           </ul>
           Em 180 respostas a perguntas de turistas.
         </div>
@@ -152,7 +153,6 @@
 
   <section class="section tight" id="medida" aria-labelledby="medida-t">
     <div class="sec-head">
-      <p class="tag rv"><i>[</i> Medição <i>]</i></p>
       <h2 class="h2 rv" id="medida-t">Um exemplo real, medido.</h2>
       <p class="rv d1">20 perguntas de turistas, em inglês, no ChatGPT, Perplexity e Gemini, cada uma feita 3 vezes. Em inglês porque é a língua da maioria dos turistas estrangeiros. Um hotel real no Douro, que medi por minha iniciativa. Não é cliente, e não mostro o nome.</p>
     </div>
@@ -204,24 +204,22 @@
 
   <section class="section blue-band on-blue" aria-labelledby="recebe">
     <div class="sec-head">
-      <p class="tag rv"><i>[</i> Diagnóstico · 149&nbsp;€ · 48 horas <i>]</i></p>
       <h2 class="h2 rv" id="recebe">O que recebe</h2>
-      <p class="rv d1">Em português, entregue até 48 horas depois de eu confirmar o pedido. No máximo 5 por semana. O diagnóstico vale sozinho: não tem de contratar mais nada.</p>
+      <p class="rv d1">Em português, entregue até 48 horas depois de eu confirmar o pedido. No máximo 5 por semana.</p>
     </div>
     <ol class="cells groups">
       <li class="cell rv"><h3>O que meço</h3><ul><li>20 perguntas de turistas, em inglês, no ChatGPT, Perplexity e Gemini, cada uma feita 3 vezes.</li><li>Quantas vezes o seu hotel aparece, e que concorrentes aparecem no seu lugar.</li></ul></li>
       <li class="cell lead rv d1"><h3>O que lhe dou para fazer</h3><ul><li><b>Até 10 correções</b>, da mais importante para a menos: Booking, TripAdvisor, Google e avaliações.</li><li><b>Uma nova descrição para a Booking</b>, em português e inglês, pronta a colar.</li><li>Uma folha de tarefas para a receção ou para a agência.</li></ul></li>
       <li class="cell rv d2"><h3>Depois de 30 dias</h3><ul><li>Uma pergunta para o check-in, para contar os hóspedes que vêm pela IA.</li><li>Uma nova medição grátis, para ver o que mudou.</li></ul></li>
-      <li class="cell offer rv d3"><span class="price">149&nbsp;€</span><p>Só paga depois de o receber.</p><a class="btn" href="#pedido"><span class="lbl">Pedir o diagnóstico</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></li>
+      <li class="cell offer"><span class="price">149&nbsp;€</span><p>Só paga depois de o receber.</p><a class="btn" href="#pedido"><span class="lbl">Pedir o diagnóstico</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></li>
     </ol>
     <p class="cells-note">Ninguém controla as respostas da IA. Não garanto que o hotel apareça, nem mais reservas.</p>
   </section>
 
   <section class="section" id="exemplo" aria-labelledby="ex">
     <div class="sec-head">
-      <p class="tag rv"><i>[</i> Exemplo <i>]</i></p>
       <h2 class="h2 rv" id="ex">Um diagnóstico completo, de exemplo.</h2>
-      <p class="rv d1">O mesmo hotel do Douro, medido por minha iniciativa: não é cliente. São as mesmas páginas que recebe.</p>
+      <p class="rv d1">O mesmo hotel do Douro. São as mesmas páginas que recebe.</p>
     </div>
     <div class="examples">
       <figure class="ex-main rv">
@@ -241,22 +239,19 @@
   </section>
 
   <section class="section tight" aria-labelledby="quem">
-    <p class="tag rv"><i>[</i> Henrique Reis · Fundador <i>]</i></p>
     <div class="founder">
       <div class="photo-card rv"><img src="assets/fotos/henrique-douro-terraco.webp" alt="Henrique Reis, fundador da Olhar de Fora, num terraço sobre o Douro" width="800" height="1192" loading="lazy"></div>
       <div class="rv d1">
         <h2 class="h2" id="quem">Quem sou.</h2>
-        <p class="lead">Sou fundador da Olhar de Fora, uma consultoria independente para hotéis. Mostro o que a inteligência artificial diz do seu hotel, e o que mudar.</p>
+        <p class="lead">Sou o Henrique Reis, fundador da Olhar de Fora, uma consultoria independente para hotéis. Mostro o que a inteligência artificial diz do seu hotel, e o que mudar.</p>
         <p class="muted">Durante quase 5 anos, dei apoio a anunciantes da Meta, a parceiros da Microsoft e à equipa de operações do Pinterest. Na Microsoft, fui uma das duas pessoas escolhidas para treinar o Copilot, o assistente de IA da Microsoft, num projeto-piloto.</p>
-        <p class="muted">Não venho da hotelaria. Venho do lado de dentro das plataformas digitais.</p>
-        <p class="muted">Daí o nome: olho para o seu hotel de fora, como o turista e a IA o veem.</p>
+        <p class="muted">Não venho da hotelaria, e isso ajuda: olho para o seu hotel de fora, como o turista e a IA o veem. Daí o nome.</p>
         <p class="muted">Escreva-me para <a href="mailto:henrique@olhardefora.pt">henrique@olhardefora.pt</a>.</p>
       </div>
     </div>
   </section>
 
   <section class="section tight" id="pedido" aria-labelledby="vagas">
-    <p class="tag rv"><i>[</i> Pedido <i>]</i></p>
     <div class="order">
       <div class="rv">
         <h2 class="h2" id="vagas">Peça o diagnóstico. Só paga depois de o receber.</h2>
@@ -265,10 +260,9 @@
           <li><span class="num">02</span><p><b>Confirmo no mesmo dia útil.</b>Recebe o diagnóstico até 48 horas depois, em PDF e em português.</p></li>
           <li><span class="num">03</span><p><b>Paga 149&nbsp;€ depois de o ler.</b>Por transferência, em 7 dias, com fatura e NIF.</p></li>
         </ol>
-        <p class="muted order-note">Faço no máximo 5 diagnósticos por semana. Também pode escrever para <a href="mailto:henrique@olhardefora.pt">henrique@olhardefora.pt</a>.</p>
+        <p class="muted order-note">Faço no máximo 5 diagnósticos por semana. Também pode escrever para <a href="mailto:henrique@olhardefora.pt">henrique@olhardefora.pt</a> ou ligar para o <a href="tel:+351915611024">915&nbsp;611&nbsp;024</a>.</p>
       </div>
-      <div class="form-card rv d1">
-        <div class="chips"><span>Diagnóstico</span><span>149&nbsp;€</span><span>48 horas</span></div>
+      <div class="form-card">
         <form action="https://api.web3forms.com/submit" method="POST" data-pedido novalidate>
           <input type="hidden" name="access_key" value="38bc2e08-59b2-4092-9aeb-eadf93d5ea14">
           <input type="hidden" name="subject" value="Pedido: Diagnóstico Época Baixa">
@@ -286,7 +280,6 @@
   </section>
 
   <section class="section tight" id="perguntas" aria-labelledby="faq-t">
-    <p class="tag rv"><i>[</i> Perguntas <i>]</i></p>
     <div class="faq">
       <div class="rv">
         <h2 class="h2" id="faq-t">Perguntas frequentes.</h2>
@@ -323,7 +316,6 @@
   </div>
   <div class="foot-base">
     <p>Olhar de Fora · Henrique Reis</p>
-    <p>Os contactos dos hotéis vêm dos seus sites públicos. Para não receber mais emails, basta pedir.</p>
     <p><a href="privacidade.html">Política de privacidade</a></p>
   </div>
 </footer>
