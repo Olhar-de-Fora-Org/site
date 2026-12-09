@@ -357,7 +357,7 @@ ol.ticks li::before{content:counter(s);background:none;border:1px solid var(--so
 .tally-grid .p.h{background:var(--orange)}
 .tally-grid .qn,.tally-grid .qc{font-size:13px;line-height:1;font-variant-numeric:tabular-nums;color:var(--muted);padding-top:8px}
 .tally-grid .qn.k{display:grid;place-items:center;min-width:2.1em;height:2.1em;padding:0;margin-top:6px;border-radius:999px;background:var(--blue);color:#fff;font-weight:500}
-.tally-grid .qc{color:var(--soft)}
+.tally-grid .qc{color:#767676}
 .tally-grid .qc.h{color:var(--orange);font-weight:600}
 .tally figcaption{margin-top:clamp(20px,2.4vw,32px);max-width:62em;font-size:16px;line-height:1.5;color:var(--muted)}
 .tally figcaption b{color:var(--ink);font-weight:500}
