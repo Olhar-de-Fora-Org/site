@@ -72,6 +72,40 @@ function go(el) {
   els.forEach((e) => io.observe(e));
 })();
 
+/* 180 answers: the dots fill question by question and the two numbers count what has landed.
+   COL and ROW match --t in the CSS (.tally .p); LAND is when a dot reads as filled. */
+(() => {
+  const fig = $('.tally');
+  if (!fig || reduce || !('IntersectionObserver' in window)) return;
+  const COL = 70, ROW = 22, LAND = 260;
+  const dots = $$('.p', fig).map((d) => ({
+    at: Number(d.style.getPropertyValue('--i')) * COL + Number(d.style.getPropertyValue('--r')) * ROW + LAND,
+    hit: d.classList.contains('h'),
+  }));
+  const [hitN, allN] = $$('.tally-sum b', fig);
+  /* Screen readers get the final numbers, never the count in progress. */
+  [hitN, allN].forEach((b) => {
+    const v = document.createElement('span'); v.className = 'vh'; v.textContent = b.dataset.n;
+    b.setAttribute('aria-hidden', 'true'); b.after(v);
+  });
+  const end = dots.reduce((m, d) => Math.max(m, d.at), 0);
+  const show = (t) => {
+    let a = 0, h = 0;
+    for (const d of dots) if (d.at <= t) { a++; if (d.hit) h++; }
+    hitN.textContent = h; allN.textContent = a;
+  };
+  show(-1);
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    fig.classList.add('go');
+    const t0 = performance.now();
+    const step = (now) => { const t = now - t0; show(t); if (t < end) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }, { threshold: .45 });
+  io.observe(fig);
+})();
+
 /* Numbered lists: one item open at a time. */
 function accordion(list, onOpen) {
   const items = $$(':scope > li', list);
