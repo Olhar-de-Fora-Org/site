@@ -443,6 +443,17 @@ ol.ticks li::before{content:counter(s);background:none;border:1px solid var(--so
   .nlist .more>div{padding-left:0}
   .quote-foot{flex-direction:column;align-items:flex-start}
   .foot-top{grid-template-columns:1fr}
+  /* phones: running text less tight, small grey captions at 16px for older readers */
+  body{letter-spacing:-.01em}
+  .where p,.fig-card figcaption,.nlist .meta,.privacy,.by,.ctrl,.float small,.f label small,.chips span{font-size:16px}
+  .hero .f2{font-size:16px}
+  .f2-t{display:block;margin:6px 0 0;font-size:16px;line-height:1.35}
+  /* sample pages: one row that scrolls sideways, each page big enough to read its title */
+  .ex-side{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--inset)*-1);padding-right:var(--inset);padding-bottom:8px}
+  .ex-side figure{scroll-snap-align:start}
+  .ex-side figcaption p{display:block;font-size:16px}
+  .ex-side h3{font-size:17px}
+  .ex-side .sheet{padding:8px;border-radius:10px}
 }
 
 /* Privacy page: running text inside a block */
