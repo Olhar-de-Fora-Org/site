@@ -106,6 +106,31 @@ function go(el) {
   io.observe(fig);
 })();
 
+/* Phones: the three points under the 180 answers open on tap; 01 starts open. Computers show all three. */
+(() => {
+  const list = $('.nlist.static');
+  if (!list) return;
+  const mq = window.matchMedia('(max-width:600px)');
+  const items = $$(':scope > li', list);
+  const heads = items.map((li) => $('.nhead', li));
+  const set = (li, on) => { li.classList.toggle('on', on); $('.nhead', li).setAttribute('aria-expanded', on); };
+  heads.forEach((h, k) => {
+    const toggle = () => { if (mq.matches) set(items[k], !items[k].classList.contains('on')); };
+    h.addEventListener('click', toggle);
+    h.addEventListener('keydown', (e) => { if (mq.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); } });
+  });
+  const apply = () => {
+    list.classList.toggle('tap', mq.matches);
+    heads.forEach((h) => {
+      if (mq.matches) { h.setAttribute('role', 'button'); h.tabIndex = 0; }
+      else { h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded'); }
+    });
+    items.forEach((li, k) => { if (mq.matches) set(li, k === 0); else li.classList.add('on'); });
+  };
+  apply();
+  mq.addEventListener('change', apply);
+})();
+
 /* Numbered lists: one item open at a time. */
 function accordion(list, onOpen) {
   const items = $$(':scope > li', list);

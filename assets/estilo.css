@@ -417,6 +417,45 @@ ol.ticks li::before{content:counter(s);background:none;border:1px solid var(--so
   .tally figcaption{margin-top:0;max-width:24em}
 }
 
+/* ---------- phones: the short version (same content on computers) ----------
+   No repeats (the US study chart says what point 02 says), points 01-03 open on tap,
+   captions keep what the reader needs, the 180 answers run one line per question. */
+.phone-only{display:none}
+@media (max-width:600px){
+  .phone-only{display:inline}
+  .wide-only{display:none}
+  #medida .fig-card{display:none}
+  #medida .split{gap:0}
+  /* points 01-03: titles first, text on tap */
+  .nlist.tap .nhead{grid-template-columns:auto 1fr 20px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .nlist.tap .nhead::after{content:"";width:16px;height:16px;justify-self:end;
+    background:linear-gradient(var(--ink),var(--ink)) center/16px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 16px no-repeat;transition:transform .3s var(--ease)}
+  .nlist.tap .on .nhead::after{transform:rotate(45deg)}
+  .nlist.tap .nhead:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+  .nlist.tap h3{font-size:22px}
+  /* 180 answers: a row per question, 9 dots across, number and count at the end */
+  .tally{padding:20px 18px}
+  .tally-sum{font-size:26px}
+  .tally-grid{--d:18px;--gap:6px;grid-auto-flow:row;grid-template-columns:repeat(9,var(--d)) 2.4em 1.6em;grid-template-rows:none;justify-content:start;column-gap:var(--gap);row-gap:8px}
+  .tally-grid .tl{display:none}
+  .tally-grid .g{margin-top:0}
+  .tally-grid .p.g{margin-left:8px}
+  .tally-grid .qn,.tally-grid .qc{padding-top:0;font-size:14px}
+  .tally-grid .qn:not(.k),.tally-grid .qn.m{visibility:visible}
+  .tally-grid .qn{justify-self:end}
+  .tally-grid .qn.k{margin-top:0;width:2em;height:2em;min-width:0}
+  .tally-grid .qn::before{content:"P"}
+  .tally-grid .qn.k::before{content:none}
+  .tally-grid{--d:15px;--gap:5px;row-gap:6px}
+  /* repeats cut on phones: "O que meço" (said in Medição), the founder's second photo (his face is in the first screen),
+     the three steps (the title and the FAQ say it), the footer's second call and its copy of the top menu */
+  :root{--block:44px}
+  .cells.groups>.cell:first-child{display:none}
+  .founder .photo-card{display:none}
+  .order .steps{display:none}
+  .site-foot .foot-top>div:first-child,.site-foot nav.foot-links{display:none}
+}
+
 /* ---------- motion: things arrive soft, blurred, from below ---------- */
 .js .rv{opacity:0;transition:opacity .5s var(--ease)}
 .js .rv.in{opacity:1}
