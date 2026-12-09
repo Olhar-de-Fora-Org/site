@@ -113,6 +113,12 @@ p a,.site-foot a,.privacy a{padding-block:12px}
 .float .vs b{font-size:clamp(24px,2.2vw,32px);text-align:right;letter-spacing:-.03em}
 .vs .me{font-weight:600}
 .vs .me i{background:var(--orange)}
+/* hero comparison: the competitor's bar runs out to 60 while Hotel X crawls and stops at 9. JS counts the numbers on the same clock. */
+.vs b{font-variant-numeric:tabular-nums}
+.js .vs i{transform:scaleX(0);transform-origin:0 50%}
+.js .vs.go i{animation:vs-grow 1.4s var(--ease) .45s both}
+.js .vs.go .me i{animation-duration:.9s;animation-delay:.3s}
+@keyframes vs-grow{to{transform:none}}
 
 /* ---------- strip: where I measure, where I fix ---------- */
 .strip{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);align-items:center;padding:clamp(28px,3.4vw,48px) var(--side)}
@@ -335,9 +341,11 @@ ol.ticks li::before{content:counter(s);background:none;border:1px solid var(--so
 .js .rv.d1{transition-delay:.05s}.js .rv.d2{transition-delay:.1s}.js .rv.d3{transition-delay:.15s}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
+  /* nothing slides or grows; colour and fade feedback stays, short */
+  *,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color,border-color,background-size,visibility!important;transition-duration:.2s!important;transition-delay:0s!important}
   .js .rv{opacity:1;transform:none}
-  .bars .bar{transform:none}
+  .bars .bar,.js .vs i{transform:none}
+  .btn:hover .lbl span,.btn:hover .lbl::after,.btn:hover .tile svg,a.sheet:hover img{transform:none}
 }
 
 /* ---------- smaller screens ---------- */

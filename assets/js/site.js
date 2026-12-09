@@ -41,13 +41,32 @@ $$('.words').forEach((el) => {
   els.forEach((e) => io.observe(e));
 })();
 
+/* Hero comparison: each number counts up with its bar. Delay and duration match .vs i in the CSS.
+   The counter is hidden from screen readers; they get the final number in a hidden span. */
+const counts = reduce ? [] : $$('.vs b').map((b) => {
+  const end = Number(b.textContent.trim()), me = !!b.closest('.me');
+  const v = document.createElement('span'); v.className = 'vh'; v.textContent = end;
+  b.setAttribute('aria-hidden', 'true'); b.after(v); b.textContent = '0';
+  return { b, end, delay: me ? 300 : 450, dur: me ? 900 : 1400 };
+});
+function count({ b, end, delay, dur }) {
+  const t0 = performance.now() + delay;
+  const step = (t) => {
+    const p = Math.min(1, Math.max(0, (t - t0) / dur));
+    b.textContent = Math.round(end * (1 - Math.pow(1 - p, 4)));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 /* Charts and meters fill when they come into view. */
 function go(el) {
   el.classList.add('go');
   $$('[data-v]', el).forEach((m) => m.style.setProperty('--v', m.dataset.v));
+  counts.filter((c) => el.contains(c.b)).forEach(count);
 }
 (() => {
-  const els = $$('.chart, .stat');
+  const els = $$('.chart, .stat, .vs');
   if (!('IntersectionObserver' in window)) { els.forEach(go); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { go(e.target); io.unobserve(e.target); } }), { threshold: .3 });
   els.forEach((e) => io.observe(e));
