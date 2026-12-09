@@ -163,7 +163,7 @@ $$('form[data-pedido]').forEach((f) => {
       })
       .catch(() => {
         botao.disabled = false; rotulo('Pedir o diagnóstico'); estado.classList.add('erro');
-        estado.innerHTML = 'O pedido não foi enviado. Tente outra vez, ou escreva para <a href="mailto:henrique@olhardefora.pt">henrique@olhardefora.pt</a>.';
+        estado.innerHTML = 'O pedido não foi enviado. Tente outra vez, ou fale comigo no <a href="https://wa.me/351910413155">WhatsApp</a>, pelo <a href="tel:+351910413155">910&nbsp;413&nbsp;155</a> ou por <a href="mailto:henrique@olhardefora.pt">email</a>.';
       });
   });
 });

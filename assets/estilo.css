@@ -489,3 +489,19 @@ ol.ticks li::before{content:counter(s);background:none;border:1px solid var(--so
 .wa svg{width:26px;height:26px}
 .wa-in{white-space:nowrap}
 .wa-in svg{display:inline-block;width:1em;height:1em;margin-right:.3em;vertical-align:-.14em}
+
+/* under the form: talk first. Three real buttons for owners who prefer a voice */
+.talk{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.talk-t{margin:0 0 10px;font-size:16px;font-weight:500;color:var(--ink)}
+.talk-btns{display:flex;flex-wrap:wrap;gap:8px}
+.talk-btns a{display:inline-flex;text-decoration:none;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:16px;letter-spacing:-.01em;transition:border-color .2s,background-color .2s}
+.talk-btns a:hover{border-color:var(--ink)}
+.talk-btns a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.talk-btns svg{width:18px;height:18px;flex:none}
+@media (max-width:600px){.talk-btns a{flex:1 1 100%;justify-content:center}}
+/* founder story: the first line stays, the rest opens on tap */
+.story summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:.2em;margin-bottom:1.15em}
+.story summary::-webkit-details-marker{display:none}
+.story summary::after{content:"+";font-weight:400;text-decoration:none}
+.story[open] summary::after{content:"2"}
+.story[open] summary{margin-bottom:1.15em}
