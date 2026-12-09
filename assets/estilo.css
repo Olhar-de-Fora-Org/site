@@ -273,6 +273,13 @@ a.sheet:hover img{transform:translateY(-6px) scale(1.015)}
 .founder p{max-width:34em}
 .founder p.lead{color:var(--ink)}
 .founder .actions{margin-top:28px}
+/* founder text: more air between paragraphs; WhatsApp is the main contact, the call a quieter line */
+.founder p{margin-bottom:1.15em}
+.founder p.lead{margin-bottom:1.3em}
+.founder .contact{margin-top:1.6em;padding-top:1.1em;border-top:1px solid var(--line);color:var(--ink);font-size:clamp(18px,1.53vw,20px);font-weight:500}
+.founder .contact a{text-decoration:underline;text-underline-offset:.15em}
+.founder .call{font-size:15px;line-height:1.5;color:var(--muted);letter-spacing:-.01em}
+.founder .call a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
 
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,.7fr) 1fr;gap:clamp(28px,6vw,96px);align-items:start}
