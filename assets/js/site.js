@@ -41,96 +41,6 @@ $$('.words').forEach((el) => {
   els.forEach((e) => io.observe(e));
 })();
 
-/* Hero comparison: each number counts up with its bar. Delay and duration match .vs i in the CSS.
-   The counter is hidden from screen readers; they get the final number in a hidden span. */
-const counts = reduce ? [] : $$('.vs b').map((b) => {
-  const end = Number(b.textContent.trim()), me = !!b.closest('.me');
-  const v = document.createElement('span'); v.className = 'vh'; v.textContent = end;
-  b.setAttribute('aria-hidden', 'true'); b.after(v); b.textContent = '0';
-  return { b, end, delay: me ? 300 : 450, dur: me ? 900 : 1400 };
-});
-function count({ b, end, delay, dur }) {
-  const t0 = performance.now() + delay;
-  const step = (t) => {
-    const p = Math.min(1, Math.max(0, (t - t0) / dur));
-    b.textContent = Math.round(end * (1 - Math.pow(1 - p, 4)));
-    if (p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-
-/* Charts and meters fill when they come into view. */
-function go(el) {
-  el.classList.add('go');
-  $$('[data-v]', el).forEach((m) => m.style.setProperty('--v', m.dataset.v));
-  counts.filter((c) => el.contains(c.b)).forEach(count);
-}
-(() => {
-  const els = $$('.chart, .stat, .vs');
-  if (!('IntersectionObserver' in window)) { els.forEach(go); return; }
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { go(e.target); io.unobserve(e.target); } }), { threshold: .3 });
-  els.forEach((e) => io.observe(e));
-})();
-
-/* 180 answers: the dots fill question by question and the two numbers count what has landed.
-   COL and ROW match --t in the CSS (.tally .p); LAND is when a dot reads as filled. */
-(() => {
-  const fig = $('.tally');
-  if (!fig || reduce || !('IntersectionObserver' in window)) return;
-  const COL = 70, ROW = 22, LAND = 260;
-  const dots = $$('.p', fig).map((d) => ({
-    at: Number(d.style.getPropertyValue('--i')) * COL + Number(d.style.getPropertyValue('--r')) * ROW + LAND,
-    hit: d.classList.contains('h'),
-  }));
-  const [hitN, allN] = $$('.tally-sum b', fig);
-  /* Screen readers get the final numbers, never the count in progress. */
-  [hitN, allN].forEach((b) => {
-    const v = document.createElement('span'); v.className = 'vh'; v.textContent = b.dataset.n;
-    b.setAttribute('aria-hidden', 'true'); b.after(v);
-  });
-  const end = dots.reduce((m, d) => Math.max(m, d.at), 0);
-  const show = (t) => {
-    let a = 0, h = 0;
-    for (const d of dots) if (d.at <= t) { a++; if (d.hit) h++; }
-    hitN.textContent = h; allN.textContent = a;
-  };
-  show(-1);
-  const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    io.disconnect();
-    fig.classList.add('go');
-    const t0 = performance.now();
-    const step = (now) => { const t = now - t0; show(t); if (t < end) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  }, { threshold: .45 });
-  io.observe(fig);
-})();
-
-/* Phones: the three points under the 180 answers open on tap; 01 starts open. Computers show all three. */
-(() => {
-  const list = $('.nlist.static');
-  if (!list) return;
-  const mq = window.matchMedia('(max-width:600px)');
-  const items = $$(':scope > li', list);
-  const heads = items.map((li) => $('.nhead', li));
-  const set = (li, on) => { li.classList.toggle('on', on); $('.nhead', li).setAttribute('aria-expanded', on); };
-  heads.forEach((h, k) => {
-    const toggle = () => { if (mq.matches) set(items[k], !items[k].classList.contains('on')); };
-    h.addEventListener('click', toggle);
-    h.addEventListener('keydown', (e) => { if (mq.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); } });
-  });
-  const apply = () => {
-    list.classList.toggle('tap', mq.matches);
-    heads.forEach((h) => {
-      if (mq.matches) { h.setAttribute('role', 'button'); h.tabIndex = 0; }
-      else { h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded'); }
-    });
-    items.forEach((li, k) => { if (mq.matches) set(li, k === 0); else li.classList.add('on'); });
-  };
-  apply();
-  mq.addEventListener('change', apply);
-})();
-
 /* Numbered lists: one item open at a time. */
 function accordion(list, onOpen) {
   const items = $$(':scope > li', list);
@@ -164,6 +74,19 @@ $$('.slider').forEach((box) => {
   box.addEventListener('pointerup', (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 40) show(i + (e.clientX < sx ? 1 : -1)); sx = null; });
   show(0);
 });
+
+/* Sample pages: on wide screens one page is held still while its four panels scroll past.
+   Without script, or on phones, each panel shows its own page. */
+(() => {
+  const box = $('[data-pinned]');
+  if (!box || !('IntersectionObserver' in window)) return;
+  const stage = $('.pin-stage', box), panels = $$('.pin-panel', box);
+  const sheets = panels.map((p) => { const a = $('.sheet', p).cloneNode(true); a.tabIndex = -1; $('img', a).loading = 'eager'; stage.append(a); return a; });
+  const set = (k) => { panels.forEach((p, j) => p.classList.toggle('on', j === k)); sheets.forEach((s, j) => s.classList.toggle('on', j === k)); };
+  set(0);
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(panels.indexOf(e.target)); }), { rootMargin: '-45% 0px -45% 0px' });
+  panels.forEach((p) => io.observe(p));
+})();
 
 /* Order form: sends through Web3Forms and replaces itself with a thank-you note. */
 /* Validation: Portuguese messages written under each field (not the browser's vanishing popups).

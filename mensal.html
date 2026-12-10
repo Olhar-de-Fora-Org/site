@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://olhardefora.pt/mensal.html">
 <meta property="og:image" content="https://olhardefora.pt/assets/partilha.png">
-<meta name="theme-color" content="#f9f9f9">
+<meta name="theme-color" content="#f6f3f0">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -65,52 +65,57 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
-<link rel="preload" href="assets/fontes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/estilo.css?v=20261209v">
+<link rel="preload" href="assets/fontes/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/estilo.css?v=20261211h">
 </head>
 <body>
 <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
 
 <header class="site-head">
-  <a class="logo" href="./" aria-label="Olhar de Fora, voltar à página principal"><img src="assets/olhar-de-fora-simbolo.svg" alt="" width="64" height="64"></a>
-  <nav class="site-nav" id="menu" aria-label="Principal">
-    <a href="./#medida">Medição</a>
-    <a href="./#recebe">O que recebe</a>
-    <a href="perguntas.html">Perguntas</a>
-  </nav>
-  <div class="head-cta">
-    <a class="btn" href="./#pedido"><span class="lbl">Pedir o diagnóstico</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+  <div class="container head-row">
+    <a class="logo" href="./" aria-label="Olhar de Fora, voltar à página principal"><img src="assets/olhar-de-fora-simbolo.svg" alt="" width="40" height="40"><span class="wordmark">Olhar de Fora</span></a>
+    <nav class="site-nav" id="menu" aria-label="Principal">
+      <a href="./#medida">Medição</a>
+      <a href="./#recebe">O que recebe</a>
+      <a href="perguntas.html">Perguntas</a>
+      <a class="btn btn--primary head-cta" href="./#pedido"><span class="lbl">Pedir o diagnóstico</span></a>
+    </nav>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
   </div>
-  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
 </header>
 
 <main id="conteudo">
-  <section class="hero hero-m" aria-labelledby="titulo">
-    <p class="giant" aria-hidden="true">Todos os meses</p>
-    <div class="panel m-panel on-blue">
-      <p class="tag"><i>[</i> Opcional · depois do diagnóstico <i>]</i></p>
-      <h1 id="titulo">Acompanhamento mensal, em&nbsp;detalhe</h1>
-      <figure class="m-photo"><img src="assets/fotos/henrique-secretaria-v2.webp" alt="Henrique Reis à secretária, com o portátil." width="768" height="1024" fetchpriority="high"></figure>
-      <div class="m-side">
-        <p>Tudo o que faço todos os meses, e as regras do serviço.</p>
+  <section class="hero" aria-labelledby="titulo">
+    <div class="container page-hero">
+      <div>
+        <h1 id="titulo">Acompanhamento mensal, em&nbsp;detalhe</h1>
+        <p class="lead">Opcional, depois do diagnóstico. Tudo o que faço todos os meses, e as regras do serviço.</p>
         <div class="actions">
-          <a class="btn btn-white" href="#inclui"><span class="lbl">O que está incluído</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
-          <a class="link" href="./#pedido">Pedir o diagnóstico</a>
+          <a class="btn btn--secondary" href="#inclui">O que está incluído</a>
+          <a href="./#pedido">Pedir o diagnóstico</a>
         </div>
       </div>
+      <figure class="photo-fig">
+        <div class="photo" data-slot="secretaria" data-alt="Henrique Reis à secretária, com o portátil">
+        <img src="assets/fotos/henrique-cafe-v2.webp" alt="Henrique Reis num café, com o portátil aberto." width="896" height="1200" fetchpriority="high">
+        </div>
+      </figure>
     </div>
   </section>
 
-  <section class="statement" aria-label="Em resumo">
-    <p class="rv">Todos os meses, cuido da forma como o seu hotel aparece na Booking, no TripAdvisor, no Google e nas avaliações.</p>
-    <p class="rv d1">Meço o resultado e mostro-lhe os números. O diagnóstico vale sozinho: não tem de contratar mais nada.</p>
+  <section class="section gap-s" aria-label="Em resumo">
+    <div class="container statement-box">
+      <p class="statement">Todos os meses, cuido da forma como o seu hotel aparece na Booking, no TripAdvisor, no Google e nas avaliações.</p>
+      <p class="statement-sub">Meço o resultado e mostro-lhe os números. O diagnóstico vale sozinho: não tem de contratar mais nada.</p>
+    </div>
   </section>
 
-  <div class="section">
-    <div class="blocks">
-      <section class="block rv" id="inclui" aria-labelledby="inclui-t">
-        <div class="block-head"><span class="num">01</span><h2 id="inclui-t">O que está incluído</h2></div>
-        <div>
+  <div class="section gap-s">
+    <div class="container doc">
+      <section class="doc-row" id="inclui" aria-labelledby="inclui-t">
+        <header><h2 id="inclui-t">O que está incluído</h2></header>
+        <div class="doc-body">
           <h3>Todos os meses</h3>
           <ul class="ticks">
             <li><b>Booking.</b> Textos, dados, fotos e perguntas frequentes atualizados. No primeiro mês, uma revisão completa. Depois, ajustes todos os meses. As fotos são enviadas pelo hotel.</li>
@@ -125,9 +130,9 @@
         </div>
       </section>
 
-      <section class="block rv" aria-labelledby="mes">
-        <div class="block-head"><span class="num">02</span><h2 id="mes">Como corre o mês</h2></div>
-        <div>
+      <section class="doc-row" aria-labelledby="mes">
+        <header><h2 id="mes">Como corre o mês</h2></header>
+        <div class="doc-body">
           <h3>No primeiro mês</h3>
           <ol class="ticks">
             <li><b>Semana 1 · Arranque.</b> O hotel cria-me os utilizadores na Booking, no Google, no TripAdvisor e no site. Combinamos o tom das respostas às avaliações.</li>
@@ -142,12 +147,9 @@
         </div>
       </section>
 
-      <section class="block rv" aria-labelledby="contas">
-        <div>
-          <div class="block-head"><span class="num">03</span><h2 id="contas">Sem partilhar senhas</h2></div>
-          <p class="note" style="max-width:24em">O hotel não me dá a sua senha. Em cada plataforma, cria-me um utilizador próprio e pode retirá-lo quando quiser.</p>
-        </div>
-        <div>
+      <section class="doc-row" aria-labelledby="contas">
+        <header><h2 id="contas">Sem partilhar senhas</h2><p class="note">O hotel não me dá a sua senha. Em cada plataforma, cria-me um utilizador próprio e pode retirá-lo quando quiser.</p></header>
+        <div class="doc-body">
           <h3>Um utilizador próprio em cada plataforma</h3>
           <ul class="ticks">
             <li><b>Booking.</b> Só com permissão para conteúdos e avaliações. Sem acesso a tarifas, pagamentos nem dados bancários.</li>
@@ -159,9 +161,9 @@
         </div>
       </section>
 
-      <section class="block rv" aria-labelledby="aprova">
-        <div class="block-head"><span class="num">04</span><h2 id="aprova">O que aprova</h2></div>
-        <div>
+      <section class="doc-row" aria-labelledby="aprova">
+        <header><h2 id="aprova">O que aprova</h2></header>
+        <div class="doc-body">
           <ul class="ticks">
             <li><b>Textos novos de descrição.</b> Envio-lhe antes de publicar. Só publico depois do seu sim.</li>
             <li><b>Respostas a avaliações positivas e neutras.</b> Publico eu, no tom que aprovar no primeiro mês.</li>
@@ -171,18 +173,18 @@
         </div>
       </section>
 
-      <section class="block rv" aria-labelledby="hotel">
-        <div class="block-head"><span class="num">05</span><h2 id="hotel">O que peço ao hotel</h2></div>
-        <ul class="ticks">
+      <section class="doc-row" aria-labelledby="hotel">
+        <header><h2 id="hotel">O que peço ao hotel</h2></header>
+        <div class="doc-body"><ul class="ticks">
           <li>Criar os utilizadores na primeira semana.</li>
           <li>Enviar fotos e novidades quando as houver: obras, novos serviços, eventos.</li>
           <li>Estar na reunião mensal de 30 minutos, ou mandar alguém que decida.</li>
-        </ul>
+        </ul></div>
       </section>
 
-      <section class="block rv" aria-labelledby="fora">
-        <div class="block-head"><span class="num">06</span><h2 id="fora">O que não está incluído</h2></div>
-        <div>
+      <section class="doc-row" aria-labelledby="fora">
+        <header><h2 id="fora">O que não está incluído</h2></header>
+        <div class="doc-body">
           <ul class="ticks no">
             <li>No site: design, mudanças técnicas e páginas novas. Só mudo textos.</li>
             <li>Redes sociais, publicidade paga e fotografia.</li>
@@ -195,46 +197,48 @@
     </div>
   </div>
 
-  <section class="blue-panel end-panel on-blue" id="cancelar" aria-labelledby="cancelar-t">
-    <p class="tag rv"><i>[</i> 07 <i>]</i></p>
-    <h2 class="h2 rv" id="cancelar-t">Sem fidelização.</h2>
-    <div class="rv d1">
-      <p>Cancela quando quiser, por email, com 30 dias de aviso. Paga o mês em curso, e eu termino o trabalho desse mês.</p>
-      <p>O preço combinamos numa conversa curta, depois de receber o diagnóstico.</p>
+  <section class="section gap-s ink-band" id="cancelar" aria-labelledby="cancelar-t">
+    <div class="container band-grid">
+      <h2 id="cancelar-t">Sem fidelização.</h2>
+      <div>
+        <p>Cancela quando quiser, por email, com 30 dias de aviso. Paga o mês em curso, e eu termino o trabalho desse mês.</p>
+        <p>O preço combinamos numa conversa curta, depois de receber o diagnóstico.</p>
+      </div>
     </div>
   </section>
-  <div style="height:var(--block)"></div>
 </main>
 
-<footer class="site-foot on-blue" id="contacto-sec">
-  <div class="foot-top">
-    <div>
-      <h2 class="h3" id="contacto">Tudo começa pelo diagnóstico.</h2>
-      <p style="margin-top:14px;max-width:26em">Primeiro mostro-lhe onde o hotel está. Depois, se quiser, tratamos disto todos os meses.</p>
-      <div class="actions">
-        <a class="btn btn-white" href="./#pedido"><span class="lbl">Pedir o diagnóstico</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
-        <a class="link" href="./#recebe">Ver o que recebe no diagnóstico</a>
+<footer class="site-foot" id="contacto-sec">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-statement">
+        <h2 class="foot-h" id="contacto">Tudo começa pelo diagnóstico.</h2>
+        <p>Primeiro mostro-lhe onde o hotel está. Depois, se quiser, tratamos disto todos os meses.</p>
+        <div class="actions">
+          <a class="btn btn--secondary" href="./#pedido">Pedir o diagnóstico</a>
+          <a href="./#recebe">Ver o que recebe no diagnóstico</a>
+        </div>
+        <p class="small">Já fez o diagnóstico? Escreva para <a href="mailto:henrique@olhardefora.pt?subject=Acompanhamento%20mensal">henrique@olhardefora.pt</a></p>
       </div>
-      <p class="small" style="margin-top:22px">Já fez o diagnóstico? Escreva para <a href="mailto:henrique@olhardefora.pt?subject=Acompanhamento%20mensal">henrique@olhardefora.pt</a></p>
+      <nav class="foot-links" aria-label="Rodapé">
+        <a href="./#medida">Medição</a>
+        <a href="./#recebe">O que recebe</a>
+        <a href="mensal.html" aria-current="page">Mensal</a>
+        <a href="perguntas.html">Perguntas</a>
+      </nav>
+      <div class="foot-links">
+        <a href="mailto:henrique@olhardefora.pt?subject=Acompanhamento%20mensal">henrique@olhardefora.pt</a>
+        <a href="tel:+351910413155">910&nbsp;413&nbsp;155</a>
+        <a href="https://wa.me/351910413155">WhatsApp</a>
+      </div>
     </div>
-    <nav class="foot-links" aria-label="Rodapé">
-      <a href="./#medida">Medição</a>
-      <a href="./#recebe">O que recebe</a>
-      <a href="mensal.html">Mensal</a>
-      <a href="perguntas.html">Perguntas</a>
-    </nav>
-    <div class="foot-links">
-      <a href="mailto:henrique@olhardefora.pt?subject=Acompanhamento%20mensal">henrique@olhardefora.pt</a>
-      <a href="tel:+351910413155">910 413 155</a>
-      <a class="wa" href="https://wa.me/351910413155" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+    <div class="foot-base">
+      <p class="sign">Henrique Reis<span>Olhar de Fora</span></p>
+      <p><a href="privacidade.html">Política de privacidade</a></p>
     </div>
-  </div>
-  <div class="foot-base">
-    <p>Olhar de Fora, Henrique Reis</p>
-    <p><a href="privacidade.html">Política de privacidade</a></p>
   </div>
 </footer>
 
-<script type="module" src="assets/js/site.js?v=20261209b"></script>
+<script type="module" src="assets/js/site.js?v=20261210b"></script>
 </body>
 </html>

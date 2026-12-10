@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://olhardefora.pt/">
 <meta property="og:image" content="https://olhardefora.pt/assets/partilha.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f9f9f9">
+<meta name="theme-color" content="#f6f3f0">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -60,7 +60,7 @@
    "@id": "https://olhardefora.pt/#henrique",
    "name": "Henrique Reis",
    "jobTitle": "Fundador",
-   "image": "https://olhardefora.pt/assets/fotos/henrique-reis.jpg",
+   "image": "https://olhardefora.pt/assets/fotos/henrique-reis-v5.jpg",
    "worksFor": {
     "@id": "https://olhardefora.pt/#org"
    }
@@ -96,161 +96,180 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
-<link rel="preload" href="assets/fontes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/estilo.css?v=20261209v">
+<link rel="preload" href="assets/fontes/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/estilo.css?v=20261211h">
 </head>
 <body>
 <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
 
 <header class="site-head">
-  <a class="logo" href="./" aria-label="Olhar de Fora, início"><img src="assets/olhar-de-fora-simbolo.svg" alt="" width="64" height="64"></a>
-  <nav class="site-nav" id="menu" aria-label="Principal">
-    <a href="#medida">Medição</a>
-    <a href="#recebe">O que recebe</a>
-    <a href="perguntas.html">Perguntas</a>
-  </nav>
-  <div class="head-cta">
-    <a class="btn" href="#pedido"><span class="lbl">Pedir o diagnóstico</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+  <div class="container head-row">
+    <a class="logo" href="./" aria-label="Olhar de Fora, início"><img src="assets/olhar-de-fora-simbolo.svg" alt="" width="40" height="40"><span class="wordmark">Olhar de Fora</span></a>
+    <nav class="site-nav" id="menu" aria-label="Principal">
+      <a href="#medida">Medição</a>
+      <a href="#recebe">O que recebe</a>
+      <a href="perguntas.html">Perguntas</a>
+      <a class="btn btn--primary head-cta" href="#pedido"><span class="lbl">Pedir o diagnóstico</span></a>
+    </nav>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
   </div>
-  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
 </header>
 
 <main id="conteudo">
   <section class="hero" aria-labelledby="titulo">
-    <p class="giant" aria-hidden="true">Olhar de Fora</p>
-    <div class="panel hero-panel on-blue">
-      <h1 id="titulo">A inteligência artificial recomenda o seu hotel na época&nbsp;baixa?</h1>
-      <div class="hero-fig">
-        <img src="assets/fotos/henrique-topo-v3.webp" alt="Henrique Reis, fundador da Olhar de Fora." width="541" height="1020" fetchpriority="high">
-      </div>
-      <div class="hero-side">
-        <p>Cada vez mais turistas perguntam ao ChatGPT onde ficar. Eu meço se o seu hotel aparece e digo o que mudar.</p>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1 id="titulo">O ChatGPT recomenda o seu&nbsp;hotel?</h1>
+        <p class="lead">Meço se o seu hotel aparece e digo o que mudar.</p>
         <div class="actions">
-          <a class="btn btn-white" href="#pedido"><span class="lbl">Pedir o diagnóstico</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
-          <a class="link" href="#exemplo">Ver um exemplo</a>
+          <a class="btn btn--primary" href="#pedido"><span class="lbl">Pedir o diagnóstico</span></a>
+          <a class="btn btn--secondary" href="#exemplo">Ver um exemplo</a>
         </div>
-        <p class="hero-price"><b>149&nbsp;€</b> Só paga depois de o receber.</p>
+        <p class="hero-price"><b class="agate">149&nbsp;€</b> Só paga depois de o receber.</p>
       </div>
-      <div class="floats">
-        <div class="float f1"><small>Diagnóstico Época&nbsp;Baixa</small><b>149&nbsp;€</b>Só paga depois de o receber.</div>
-        <div class="float f2"><small>Exemplo real</small><p class="f2-t">Quantas vezes o ChatGPT, o Perplexity e o Gemini recomendam:</p>
-          <ul class="vs">
-            <li class="me"><span>Hotel X</span><span class="trk"><i style="--w:15%"></i></span><b>9</b></li>
-            <li><span>Concorrente A</span><span class="trk"><i style="--w:100%"></i></span><b>60</b></li>
-          </ul>
-          Em 180 respostas a perguntas de turistas.
+      <figure class="clip">
+        <div class="clip-frame">
+          <img src="assets/fotos/chatgpt-vinha-anonimo.webp" width="788" height="1305" fetchpriority="high" alt="Resposta do ChatGPT, a 9 de dezembro de 2026, a «Douro Valley hotel with a vineyard, open in winter»: recomenda cinco hotéis, o primeiro é o Concorrente A. O Hotel X não aparece. Nomes e fotos dos outros hotéis tapados.">
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="strip" aria-label="Onde meço e onde corrijo">
-    <div class="where"><p>Onde meço</p><ul><li><img src="assets/marcas/chatgpt.svg" alt="" width="24" height="24" loading="lazy">ChatGPT</li><li><img src="assets/marcas/perplexity.svg" alt="" width="24" height="24" loading="lazy">Perplexity</li><li><img src="assets/marcas/gemini.svg" alt="" width="24" height="24" loading="lazy">Gemini</li></ul></div>
-    <div class="where"><p>Onde corrijo</p><ul><li><img src="assets/marcas/booking.svg" alt="" width="24" height="24" loading="lazy">Booking</li><li><img src="assets/marcas/tripadvisor.svg" alt="" width="24" height="24" loading="lazy">TripAdvisor</li><li><img src="assets/marcas/google.svg" alt="" width="24" height="24" loading="lazy">Google</li></ul></div>
-  </section>
-
-  <section class="section tight" id="medida" aria-labelledby="medida-t">
-    <div class="sec-head">
-      <h2 class="h2 rv" id="medida-t">Um exemplo real, medido.</h2>
-      <p class="rv d1">Fiz aos assistentes de IA as perguntas que um turista faz antes de reservar. Os concorrentes aparecem muitas vezes. O Hotel X quase nunca.</p>
-    </div>
-    <div class="split">
-      <figure class="shot rv">
-        <div class="frame">
-          <img src="assets/fotos/chatgpt-vinha-anonimo.webp" width="788" height="1305" loading="lazy" alt="Resposta do ChatGPT a «Douro Valley hotel with a vineyard, open in winter»: recomenda cinco hotéis, o primeiro é o Concorrente A. O Hotel X não aparece.">
-          <p class="missing"><b>6. Hotel X</b><span>não aparece</span></p>
-        </div>
-        <figcaption>Uma das respostas, no ChatGPT, a 9 dez 2026. Nomes e fotos dos outros hotéis tapados.</figcaption>
+        <p class="missing"><b>6. Hotel X</b> <span>não aparece</span></p>
+        <p class="print" data-slot><img src="assets/fotos/henrique-retrato-topo-v5.webp" width="600" height="800" alt="Henrique Reis, fundador da Olhar de Fora."></p>
       </figure>
-      <ol class="nlist static rv d1">
-        <li class="on">
-          <div class="nhead"><span class="num">01</span><h3>Um turista pede um hotel no Douro com vinha, aberto no inverno.</h3></div>
-          <div class="more"><div>
-            <p>O Hotel X tem vinha e abre no inverno, mas não aparece. A página na Booking não o diz.</p>
-          </div></div>
+    </div>
+  </section>
+
+  <section class="section gap-l" id="medida" aria-labelledby="medida-t">
+    <div class="container">
+      <div class="where-row" aria-label="Onde meço e onde corrijo">
+        <div class="where"><p>Onde meço</p><ul><li><img src="assets/marcas/chatgpt.svg" alt="" width="20" height="20">ChatGPT</li><li><img src="assets/marcas/perplexity.svg" alt="" width="20" height="20">Perplexity</li><li><img src="assets/marcas/gemini.svg" alt="" width="20" height="20">Gemini</li></ul></div>
+        <div class="where"><p>Onde corrijo</p><ul><li><img src="assets/marcas/booking.svg" alt="" width="20" height="20">Booking</li><li><img src="assets/marcas/tripadvisor.svg" alt="" width="20" height="20">TripAdvisor</li><li><img src="assets/marcas/google.svg" alt="" width="20" height="20">Google</li></ul></div>
+      </div>
+    </div>
+    <div class="container rows-wrap">
+      <div class="rows-head">
+        <h2 id="medida-t">Porque não aparece o Hotel&nbsp;X?</h2>
+        <p class="lead">Fiz aos assistentes de IA as perguntas de um turista antes de reservar.</p>
+      </div>
+      <ol class="rows">
+        <li>
+          <h3>Um turista pede um hotel no Douro com vinha, aberto no inverno.</h3>
+          <p>O Hotel X tem vinha e abre no inverno, mas não aparece. A página na Booking não o diz.</p>
         </li>
-        <li class="on">
-          <div class="nhead"><span class="num">02</span><h3>Porquê a Booking, e não o site.</h3></div>
-          <div class="more"><div>
-            <p>Quando recomenda hotéis, a IA confia mais nos sites de reservas e de avaliações do que no site do hotel. <a href="https://www.localfalcon.com/research/the-hotel-ai-visibility-index">Ler o estudo</a>.</p>
-          </div></div>
+        <li>
+          <h3>Porquê a Booking, e não o site.</h3>
+          <p>Quando recomenda hotéis, a IA confia mais nos sites de reservas e de avaliações do que no site do hotel. <a href="https://www.localfalcon.com/research/the-hotel-ai-visibility-index">Ler o estudo</a>.</p>
         </li>
-        <li class="on">
-          <div class="nhead"><span class="num">03</span><h3>O diagnóstico trata do que está fora do site.</h3></div>
-          <div class="more"><div>
-            <div class="pair">
-              <p><b>O diagnóstico trata</b>Booking e TripAdvisor<br>Ficha do Google e avaliações</p>
-              <p><b>A sua agência continua com</b>O site<br>Os anúncios</p>
-            </div>
-          </div></div>
+        <li>
+          <h3>O diagnóstico trata do que está fora do site.</h3>
+          <dl class="pair">
+            <div><dt>O diagnóstico trata</dt><dd>Booking e TripAdvisor</dd><dd>Ficha do Google e avaliações</dd></div>
+            <div><dt>A sua agência continua com</dt><dd>O site</dd><dd>Os anúncios</dd></div>
+          </dl>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="section recebe" aria-labelledby="recebe">
-    <div class="sec-head">
-      <h2 class="h2 rv" id="recebe">O que recebe</h2>
-    </div>
-    <ol class="cells groups">
-      <li class="cell rv"><h3>O que meço</h3><ul><li>As perguntas que os turistas fazem ao ChatGPT, ao Perplexity e ao Gemini.</li><li>Quantas vezes o seu hotel aparece, e que concorrentes aparecem no seu lugar.</li></ul></li>
-      <li class="cell lead rv d1"><h3>O que lhe dou para fazer</h3><ul><li><b>Até 10 correções</b>, da mais importante para a menos: Booking, TripAdvisor, Google e avaliações.</li><li><b>Uma nova descrição para a Booking</b>, em português e inglês, pronta a colar.</li><li>Uma folha de tarefas para a receção ou para a agência.</li></ul></li>
-      <li class="cell rv d2"><h3>Depois de 30 dias</h3><ul><li>Uma pergunta para o check-in, para contar os hóspedes que vêm pela IA.</li><li>Uma nova medição grátis, para ver o que mudou.</li></ul></li>
-      <li class="cell offer"><span class="price">149&nbsp;€</span><p>Só paga depois de o receber.</p><a class="btn" href="#pedido"><span class="lbl">Pedir o diagnóstico</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></li>
-    </ol>
-  </section>
-
-  <section class="section" id="exemplo" aria-labelledby="ex">
-    <div class="sec-head">
-      <h2 class="h2 rv" id="ex">Um diagnóstico completo: as páginas que recebe.</h2>
-    </div>
-    <div class="examples">
-      <figure class="ex-main rv">
-        <a class="sheet" href="assets/paginas/exemplo-resumo.jpg?v=20261208c"><img src="assets/paginas/exemplo-resumo-topo.jpg?v=20261208c" alt="Página de resumo do diagnóstico de exemplo: o Hotel X aparece em 9 de 180 respostas, a Concorrente A em 60, e a correção desta semana." width="1400" height="1420" loading="lazy"></a>
-        <figcaption><h3>Resumo <small>página 2</small></h3><p>O resultado numa página: quantas vezes o hotel aparece, contra os concorrentes, e a correção desta semana.</p></figcaption>
-      </figure>
-      <div class="ex-side">
-        <figure class="rv d1"><a class="sheet" href="assets/paginas/exemplo-correcoes.jpg?v=20261208b"><img src="assets/paginas/exemplo-correcoes.jpg?v=20261208b" alt="Página de correções do diagnóstico de exemplo, ordenadas da mais importante para a menos." width="900" height="1274" loading="lazy"></a><figcaption><h3>Correções <small>página 6</small></h3><p>Por ordem, com o tempo de cada uma e quem a faz.</p></figcaption></figure>
-        <figure class="rv d2"><a class="sheet" href="assets/paginas/exemplo-booking.jpg?v=20261208b"><img src="assets/paginas/exemplo-booking.jpg?v=20261208b" alt="Página com a nova descrição para a Booking, em português e inglês." width="900" height="1274" loading="lazy"></a><figcaption><h3>Descrição da Booking <small>página 8</small></h3><p>Em português e inglês, pronta a colar.</p></figcaption></figure>
-        <figure class="rv d3"><a class="sheet" href="assets/paginas/exemplo-tarefas.jpg?v=20261208b"><img src="assets/paginas/exemplo-tarefas.jpg?v=20261208b" alt="Folha de tarefas para a receção ou para a agência." width="900" height="1274" loading="lazy"></a><figcaption><h3>Folha de tarefas <small>página 9</small></h3><p>Para entregar à receção ou à agência.</p></figcaption></figure>
+  <section class="section gap paper-2" id="exemplo" aria-labelledby="ex">
+    <div class="container">
+      <div class="pinned">
+        <div class="split-head">
+        <h2 id="ex">Como é o diagnóstico?</h2>
+        <p class="lead">As páginas que recebe, de um diagnóstico completo.</p>
+          <p class="pdf-row"><span>O exemplo completo, com as 12 páginas. PDF, 480&nbsp;KB.</span> <a class="btn btn--secondary" href="exemplo.pdf?v=20261211c">Abrir o exemplo</a></p>
+        </div>
+        <ol class="pin-panels">
+          <li class="pin-panel">
+            <figure><a class="sheet" href="assets/paginas/exemplo-resumo.jpg?v=20261211c"><img src="assets/paginas/exemplo-resumo-topo.jpg?v=20261211c" alt="Página de resumo do diagnóstico de exemplo: o Hotel X aparece em 9 de 180 respostas, a Concorrente A em 60, e a correção desta semana." width="1400" height="1420" loading="lazy"></a></figure>
+            <h3>Resumo <small>página 2</small></h3>
+            <p>O resultado numa página: quantas vezes o hotel aparece, contra os concorrentes, e a correção desta semana.</p>
+          </li>
+          <li class="pin-panel">
+            <figure><a class="sheet" href="assets/paginas/exemplo-correcoes.jpg?v=20261211c"><img src="assets/paginas/exemplo-correcoes.jpg?v=20261211c" alt="Página de correções do diagnóstico de exemplo, ordenadas da mais importante para a menos." width="900" height="1274" loading="lazy"></a></figure>
+            <h3>Correções <small>página 6</small></h3>
+            <p>Por ordem, com o tempo de cada uma e quem a faz.</p>
+          </li>
+          <li class="pin-panel">
+            <figure><a class="sheet" href="assets/paginas/exemplo-booking.jpg?v=20261211c"><img src="assets/paginas/exemplo-booking.jpg?v=20261211c" alt="Página com a nova descrição para a Booking, em português e inglês." width="900" height="1274" loading="lazy"></a></figure>
+            <h3>Descrição da Booking <small>página 8</small></h3>
+            <p>Em português e inglês, pronta a colar.</p>
+          </li>
+          <li class="pin-panel">
+            <figure><a class="sheet" href="assets/paginas/exemplo-tarefas.jpg?v=20261211c"><img src="assets/paginas/exemplo-tarefas.jpg?v=20261211c" alt="Folha de tarefas para a receção ou para a agência." width="900" height="1274" loading="lazy"></a></figure>
+            <h3>Folha de tarefas <small>página 9</small></h3>
+            <p>Para entregar à receção ou à agência.</p>
+          </li>
+        </ol>
       </div>
     </div>
-    <div class="actions after rv">
-      <p class="pdf-note">O exemplo completo, com as 12 páginas. PDF, 1 MB.</p>
-      <a class="btn" href="exemplo.pdf?v=20261208b"><span class="lbl">Abrir o exemplo</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+  </section>
+
+  <section class="section gap-l" id="recebe-sec" aria-labelledby="recebe">
+    <div class="container">
+      <h2 id="recebe">O que recebe?</h2>
+      <div class="listing">
+        <div class="list-row">
+          <h3>O que meço</h3>
+          <ul><li>As perguntas que os turistas fazem ao ChatGPT, ao Perplexity e ao Gemini.</li><li>Quantas vezes o seu hotel aparece, e que concorrentes aparecem no seu lugar.</li></ul>
+        </div>
+        <div class="list-row">
+          <h3>O que lhe dou para fazer</h3>
+          <ul><li><b>Até 10 correções</b>, da mais importante para a menos: Booking, TripAdvisor, Google e avaliações.</li><li><b>Uma nova descrição para a Booking</b>, em português e inglês, pronta a colar.</li><li>Uma folha de tarefas para a receção ou para a agência.</li></ul>
+        </div>
+        <div class="list-row">
+          <h3>Depois de 30 dias</h3>
+          <ul><li>Uma pergunta para o check-in, para contar os hóspedes que vêm pela IA.</li><li>Uma nova medição grátis, para ver o que mudou.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section board" aria-label="Preço">
+    <div class="container">
+      <div class="offer">
+        <p class="offer-price">149<span class="unit">&nbsp;€</span></p>
+        <div class="offer-side">
+          <p>Diagnóstico Época Baixa. Só paga depois de o receber.</p>
+          <a class="btn btn--primary" href="#pedido"><span class="lbl">Pedir o diagnóstico</span></a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section tight" aria-labelledby="quem">
-    <div class="founder">
-      <div class="photo-card rv"><img src="assets/fotos/henrique-douro-terraco-v2.webp" alt="Henrique Reis, fundador da Olhar de Fora, num terraço sobre o Douro" width="768" height="1024" loading="lazy"></div>
-      <div class="rv d1">
-        <h2 class="h2" id="quem">Quem sou.</h2>
+  <section class="section gap" aria-labelledby="quem">
+    <div class="container founder">
+      <figure class="photo-fig">
+        <div class="photo" data-slot="fundador" data-alt="Henrique Reis, fundador, num terraço sobre o Douro">
+        <img src="assets/fotos/henrique-douro-terraco-v6.webp" alt="Henrique Reis, fundador da Olhar de Fora, num terraço sobre o Douro" width="896" height="1200" loading="lazy">
+        </div>
+      </figure>
+      <div class="founder-text">
+        <h2 id="quem">Quem faz o diagnóstico?</h2>
         <p class="lead">Sou o Henrique Reis, fundador da Olhar de Fora.</p>
         <details class="story">
           <summary>Ler a minha história</summary>
-          <p class="muted">Durante quase cinco anos, o meu trabalho resolveu-se sempre à mesa de outra pessoa. Apoiei anunciantes da Meta (a dona do Facebook e do Instagram) a fazer render o que investiam, parceiros da Microsoft a resolver falhas que travavam vendas, e a equipa de operações do Pinterest a não perder negócio por detalhes que ninguém tinha visto. Na Microsoft, fui uma das duas pessoas escolhidas para treinar o Copilot, o assistente de IA da Microsoft, num projeto-piloto.</p>
-          <p class="muted">Desses anos ficou-me um padrão. Quase todos os problemas que me passaram pelas mãos começavam da mesma forma: alguém de dentro, convencido de que sabia como a coisa era vista; um cliente do outro lado a desistir em silêncio; e, no meio, um detalhe que só se nota quando se olha de fora.</p>
-          <p class="muted">Hoje é a foto que não mostra o que promete, a descrição que afasta em vez de atrair, a resposta que chega tarde. E é também o que a IA repete sobre o seu hotel quando o turista lhe pergunta.</p>
-          <p class="muted">Foi a apanhar esses detalhes, milhares de vezes, que percebi o que mais gosto de fazer: encontrar o problema e explicá-lo. E percebi que uma empresa raramente o consegue ver de dentro, porque está demasiado perto.</p>
-          <p class="muted">Foi por isso que criei a Olhar de Fora. Não venho de dentro dos hotéis, e é essa a vantagem. Entro pela mesma porta que o turista, com o que a IA diz à frente. Mostro-lhe o que está a afastar reservas e digo-lhe o que mudar.</p>
+          <div class="cols">
+            <p class="dropcap">Durante quase cinco anos, o meu trabalho resolveu-se sempre à mesa de outra pessoa. Apoiei anunciantes da Meta (a dona do Facebook e do Instagram) a fazer render o que investiam, parceiros da Microsoft a resolver falhas que travavam vendas, e a equipa de operações do Pinterest a não perder negócio por detalhes que ninguém tinha visto. Na Microsoft, fui uma das duas pessoas escolhidas para treinar o Copilot, o assistente de IA da Microsoft, num projeto-piloto.</p>
+            <p>Desses anos ficou-me um padrão. Quase todos os problemas que me passaram pelas mãos começavam da mesma forma: alguém de dentro, convencido de que sabia como a coisa era vista; um cliente do outro lado a desistir em silêncio; e, no meio, um detalhe que só se nota quando se olha de fora.</p>
+            <p>Hoje é a foto que não mostra o que promete, a descrição que afasta em vez de atrair, a resposta que chega tarde. E é também o que a IA repete sobre o seu hotel quando o turista lhe pergunta.</p>
+            <p>Foi a apanhar esses detalhes, milhares de vezes, que percebi o que mais gosto de fazer: encontrar o problema e explicá-lo. E percebi que uma empresa raramente o consegue ver de dentro, porque está demasiado perto.</p>
+            <p>Foi por isso que criei a Olhar de Fora. Não venho de dentro dos hotéis, e é essa a vantagem. Entro pela mesma porta que o turista, com o que a IA diz à frente. Mostro-lhe o que está a afastar reservas e digo-lhe o que mudar.</p>
+          </div>
         </details>
       </div>
     </div>
   </section>
 
-
-  <section class="section tight" id="pedido" aria-labelledby="vagas">
-    <div class="order">
-      <div class="rv">
-        <h2 class="h2" id="vagas">Peça o diagnóstico. Só paga depois de o receber.</h2>
+  <section class="section gap-l rule-top" id="pedido" aria-labelledby="vagas">
+    <div class="container order">
+      <div class="order-text">
+        <h2 id="vagas">Como peço o diagnóstico?</h2>
         <ol class="steps">
-          <li><span class="num">01</span><p><b>Pede aqui.</b>Só precisa do nome do hotel e do seu email.</p></li>
-          <li><span class="num">02</span><p><b>Confirmo no mesmo dia útil.</b>Recebe o diagnóstico até 48 horas depois, em PDF e em português.</p></li>
-          <li><span class="num">03</span><p><b>Paga 149&nbsp;€ depois de o ler.</b>Por transferência, com fatura e NIF.</p></li>
+          <li><h3>Pede aqui.</h3><p>Só precisa do nome do hotel e do seu email.</p></li>
+          <li><h3>Confirmo no mesmo dia útil.</h3><p>Chega até 48 horas depois, em PDF e em português.</p></li>
+          <li><h3>Paga 149&nbsp;€ depois de o ler.</h3><p>Por transferência, com fatura e NIF.</p></li>
         </ol>
       </div>
-      <div class="form-card">
+      <div class="order-form">
         <form action="https://api.web3forms.com/submit" method="POST" data-pedido novalidate>
           <input type="hidden" name="access_key" value="38bc2e08-59b2-4092-9aeb-eadf93d5ea14">
           <input type="hidden" name="subject" value="Pedido: Diagnóstico Época Baixa">
@@ -259,48 +278,49 @@
           <div class="f"><label for="p-hotel">Nome do hotel</label><input id="p-hotel" name="hotel" required autocomplete="organization" aria-describedby="e-hotel"><p class="f-erro" id="e-hotel" hidden></p></div>
           <div class="f"><label for="p-email">O seu email</label><input id="p-email" name="email" type="email" required autocomplete="email" spellcheck="false" aria-describedby="e-email"><p class="f-erro" id="e-email" hidden></p></div>
           <div class="f"><label for="p-link">Página na Booking <small>opcional</small></label><input id="p-link" name="booking" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Ex.: booking.com/hotel/pt/…" aria-describedby="e-booking"><p class="f-erro" id="e-booking" hidden></p></div>
-          <button class="btn" type="submit"><span class="lbl">Pedir o diagnóstico</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
+          <button class="btn btn--primary" type="submit"><span class="lbl">Pedir o diagnóstico</span></button>
           <p class="privacy" data-estado aria-live="polite">Uso estes dados só para responder ao pedido.</p>
           <p class="privacy"><a href="privacidade.html">Política de privacidade</a></p>
         </form>
         <div class="talk">
           <p class="talk-t">Prefere falar primeiro?</p>
-          <div class="talk-btns">
-            <a href="https://wa.me/351910413155"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a>
-            <a href="tel:+351910413155"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Ligar 910&nbsp;413&nbsp;155</a>
-            <a href="https://olhardefora.zohobookings.eu/274727000000038045" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Marcar conversa de 15 min</a>
-          </div>
+          <ul class="talk-list">
+            <li><a href="https://wa.me/351910413155">WhatsApp</a></li>
+            <li><a href="tel:+351910413155">Ligar 910&nbsp;413&nbsp;155</a></li>
+            <li><a href="https://olhardefora.zohobookings.eu/274727000000038045" target="_blank" rel="noopener">Marcar conversa de 15&nbsp;min</a></li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
-
 </main>
 
-<footer class="site-foot on-blue" id="contacto-sec">
-  <div class="foot-top">
-    <div>
-      <h2 class="h3" id="contacto">Diagnóstico Época&nbsp;Baixa: 149&nbsp;€. Só paga depois de o receber.</h2>
-      <div class="actions"><a class="btn btn-white" href="#pedido"><span class="lbl">Pedir o diagnóstico</span><span class="tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></div>
+<footer class="site-foot" id="contacto-sec">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-statement">
+        <h2 class="foot-h" id="contacto">Diagnóstico Época&nbsp;Baixa.</h2>
+        <a class="btn btn--secondary" href="#pedido">Pedir o diagnóstico</a>
+      </div>
+      <nav class="foot-links" aria-label="Rodapé">
+        <a href="#medida">Medição</a>
+        <a href="#recebe">O que recebe</a>
+        <a href="mensal.html">Mensal</a>
+        <a href="perguntas.html">Perguntas</a>
+      </nav>
+      <div class="foot-links">
+        <a href="mailto:henrique@olhardefora.pt">henrique@olhardefora.pt</a>
+        <a href="tel:+351910413155">910&nbsp;413&nbsp;155</a>
+        <a href="https://wa.me/351910413155">WhatsApp</a>
+      </div>
     </div>
-    <nav class="foot-links" aria-label="Rodapé">
-      <a href="#medida">Medição</a>
-      <a href="#recebe">O que recebe</a>
-      <a href="mensal.html">Mensal</a>
-      <a href="perguntas.html">Perguntas</a>
-    </nav>
-    <div class="foot-links">
-      <a href="mailto:henrique@olhardefora.pt">henrique@olhardefora.pt</a>
-      <a href="tel:+351910413155">910 413 155</a>
-      <a class="wa" href="https://wa.me/351910413155" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+    <div class="foot-base">
+      <p class="sign">Henrique Reis<span>Olhar de Fora</span></p>
+      <p><a href="privacidade.html">Política de privacidade</a></p>
     </div>
-  </div>
-  <div class="foot-base">
-    <p>Olhar de Fora, Henrique Reis</p>
-    <p><a href="privacidade.html">Política de privacidade</a></p>
   </div>
 </footer>
 
-<script type="module" src="assets/js/site.js?v=20261209m"></script>
+<script type="module" src="assets/js/site.js?v=20261210b"></script>
 </body>
 </html>
