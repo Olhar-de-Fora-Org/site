@@ -239,7 +239,7 @@ form[data-pedido] .btn { justify-self: start; min-width: 14rem; }
 .page-top .lead { margin-top: var(--space-lg); }
 .page-top + .section { padding-top: var(--section-gap-s); }
 .page-hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; padding-block: var(--space-2xl) 0; }
-.page-hero .photo { min-height: 0; aspect-ratio: 4 / 5; max-height: calc(100svh - 11rem); }
+.page-hero .photo { min-height: 0; aspect-ratio: 3 / 4; width: min(100%, calc((100svh - 11rem) * 0.75)); max-height: none; margin-inline-start: auto; }
 .page-hero .actions { margin-top: var(--space-xl); }
 .statement-box { padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule-2); }
 .statement-box .statement { max-width: 34ch; }
